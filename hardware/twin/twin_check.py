@@ -301,6 +301,8 @@ WITNESSES = [
     ("LED_CH3 brought across", lambda B: _set(B, ("R13", "2"), B.pads[("U16", "9")]), "cross the break line"),
     ("A3 replaced by A2 on the coax monitor", lambda B: B.val.__setitem__("U20", "INA180A2IDBVR(SOT23-5)"), "100 V/V"),
     ("SENSE divider 22 k -> 10 k", lambda B: B.val.__setitem__("R4", "10k/1%"), "SENSE (P0.2) (bottom)"),
+    ("U.FL signal and ground swapped", lambda B: _swap(B, ("J7", "1"), ("J7", "2")), "U.FL"),
+    ("DC block shorted", lambda B: _set(B, ("J7", "1"), B.pads[("J3", "1")]), "DC block"),
     ("MCP1700 in/out swapped", lambda B: _swap(B, ("U4", "2"), ("U4", "3")), "LDO"),
 ]
 

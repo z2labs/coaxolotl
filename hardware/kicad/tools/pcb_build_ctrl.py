@@ -248,6 +248,16 @@ put("J3", W, YJ, 180)                     # BWSMA-KE-P001 air launch, body out o
 put("J6", 8.0, H - 5.0, orient("J6", {"10": RIGHT}))
 BLOCK.append((5.0, H - 10.5, 8.0 + 9 * 2.54 + 3.0, H - 2.5))     # the hole row and its pin names
 
+# RF passthrough (owner 2026-12-09): J7 U.FL on the J3 axis, C51 DC block between them, the DC feed L5 and the
+# beacon cap C47 tap the line on the J3 side of C51 from above and below. 50 R CPWG (w 1.4, gap 0.3 to the GND
+# pour, solid GND under it on B.Cu), J3.1 -> J7.1 about 7 mm. All courtyards stay clear of J3's (x >= 95.05).
+RF_PT = "J7" in fps and "C51" in fps
+if RF_PT:
+    put("J7", 87.8, YJ, orient("J7", {"1": RIGHT}))
+    put("C51", 91.8, YJ, orient("C51", {"2": RIGHT}))
+    put("L5", 94.3, YJ - 1.8, orient("L5", {"2": DOWN}))
+    put("C47", 94.3, YJ + 1.8, orient("C47", {"2": UP}))
+
 # ------------------------------------------------------------ 2) lamp strip
 LAMP_X0, LAMP_DX = 5.0, 3.2
 ROW_Y = (8.0, 16.0)
@@ -298,14 +308,15 @@ for i, x in enumerate(bites):
 FAN = []
 CLEAR_AROUND = {"U5": 2.4}
 SOFT = {
-    "L7": (86.0, 61.0, 0), "C10": (63.0, 59.0, 0),       # C10 4 mm left: room for the R35/U20 shunt at L7.1
+    "L7": (84.5, 63.3, 0), "C10": (63.0, 59.0, 0),       # C10 4 mm left: room for the R35/U20 shunt at L7.1;
+    # L7 1.5 mm left / 2.3 mm down of where it was: its courtyard clears the J7 U.FL above it
     "U5": (40.0, 46.0, 0), "J1": (28.0, 40.0, 90),
     "U1": (52.0, 56.0, 0), "U4": (46.0, 63.0, 0), "U2": (58.0, 43.0, 0),
     "C9": (53.0, 64.0, 90), "D1": (93.0, 48.0, 0),
     "L6": (88.0, 49.0, 90), "L5": (93.0, 54.0, 0), "R24": (84.0, 49.0, 90),
 }
 for ref, (x, y, r) in SOFT.items():
-    if ref not in fps:
+    if ref not in fps or ref in where:            # L5 is already placed on the RF passthrough
         continue
     place_near(ref, (x, y), (r,))
     if ref in CLEAR_AROUND:
@@ -498,6 +509,20 @@ for row in (0, 1):
         a, b_ = f"D{7 + row * 24 + i}", f"D{8 + row * 24 + i}"
         if (a, "2") in padpos and (b_, "2") in padpos and fps[a].FindPadByNumber("2").GetNetname() == "VLED":
             add_track(padpos[(a, "2")], padpos[(b_, "2")], 0.4, "VLED")
+if RF_PT:
+    # the passthrough line, drawn and locked: J3.1 -> C51.2 1.4 mm (ends inside the J3.1 pad, short of the notch
+    # keep-out), the L5 and C47 taps straight onto it, C51.1 -> J7.1 1.2 mm (inside the U.FL, 0.35 mm to its GND
+    # lands); GND fence vias 2 mm either side of the line between J7 and the taps
+    nc = fps["J3"].FindPadByNumber("1").GetNetname()
+    nu = fps["J7"].FindPadByNumber("1").GetNetname()
+    j31, c2, c1, u1 = padpos[("J3", "1")], padpos[("C51", "2")], padpos[("C51", "1")], padpos[("J7", "1")]
+    add_track((j31[0] - 0.33, j31[1]), c2, 1.4, nc)
+    for ref in ("L5", "C47"):
+        p = padpos[(ref, "2")]
+        add_track(p, (p[0], j31[1]), 0.8, nc)
+    add_track(u1, c1, 1.2, nu)
+    print("RF passthrough J3 -> C51 -> J7 drawn")
+
 if KELVIN_LNA:
     for pin, pad in (("3", "1"), ("4", "2")):
         q = padpos[("U3", pin)]
@@ -706,6 +731,22 @@ def seg_dist(p, a, b_):
 
 
 lna_feed()
+
+
+def rf_fence():
+    """GND vias 2.05 mm either side of the passthrough line, between the U.FL and the L5/C47 taps"""
+    if not RF_PT:
+        return
+    c1, c2 = padpos[("C51", "1")], padpos[("C51", "2")]
+    n = 0
+    for x in (c1[0] - 1.0, (c1[0] + c2[0]) / 2, c2[0] + 0.9):
+        for dy in (-2.05, 2.05):
+            if via_ok(x, YJ + dy, 0.3, "J7"):
+                add_via(x, YJ + dy); n += 1
+    print(f"RF passthrough fence: {n} GND vias")
+
+
+rf_fence()
 
 
 # ------------------------------------------------------------ 7) zones: GND on both layers, strip and main apart

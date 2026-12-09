@@ -212,6 +212,12 @@ class PcbFile:
                 if _kid(g, "layer")[1] == "Edge.Cuts":
                     st, en = _kid(g, "start"), _kid(g, "end")
                     self.edges.append(((float(st[1]), float(st[2])), (float(en[1]), float(en[2]))))
+        self.segments = []       # (x0, y0, x1, y1, width, layer, net)
+        for g in _kids(t, "segment"):
+            st, en = _kid(g, "start"), _kid(g, "end")
+            net = _kid(g, "net")
+            self.segments.append((float(st[1]), float(st[2]), float(en[1]), float(en[2]), float(_kid(g, "width")[1]),
+                                  _kid(g, "layer")[1], net[-1] if net else ""))
         for g in _kids(t, "gr_text"):
             a = _kid(g, "at")
             self.texts.append((g[1], float(a[1]), float(a[2]), _kid(g, "layer")[1]))

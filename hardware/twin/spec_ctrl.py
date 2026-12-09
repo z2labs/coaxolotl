@@ -30,6 +30,11 @@ Sources
               active), 11 SHCP, 12 STCP, 13 OE (low active), 14 DS, 15 Q0, 16 VCC
   [DS-BAT54]  BAT54WS (LCSC/EasyEDA symbol C304155): 1 C(athode), 2 A(node)
   [DS-4D03]   Uniroyal 4D03 4-resistor array (convex, 8 pins): resistor k between pins k and 9-k
+  [DS-UFL]    Hirose U.FL-R-SMT-1 drawing, as the KiCad footprint U.FL_Hirose_U.FL-R-SMT-1_Vertical cites it: pad 1 =
+              centre contact (signal), pad 2 = the two side lands (ground); 50 ohm
+  [OWNER-RF]  owner's request 2026-12-09: a U.FL in passthrough next to the SMA, so an external RF switch filter bank
+              can sit in the RTL-SDR's RF path; the coax bias must not reach the bank (shunt parts there would short
+              the bias-T), hence a series DC block
   [KICAD]     KiCad library convention: diode, TVS and LED pad 1 = cathode
   [DOC-HW]    docs/hardware.md: power tree (coax -> DC feed chokes -> VCOAX: bleeder, PWR lamp, sense divider, ideal
               diode -> VMAIN -> TPS2553 -> 0.39 R -> LNA_VCC; ferrite -> lamps; 100R/BAT54 -> 330 uF and 220R/BAT54 ->
@@ -180,10 +185,15 @@ A = [
     ("same", [M("VDD")] + [(r, "MR") for r in REGS] + [(r, "VCC") for r in REGS], "595 VCC and MR (inactive) on 3V3"),
     ("gnd", [(r, "GND") for r in REGS], "595 GND"),
     ("adc_fw",),
+    # ---- RF passthrough [OWNER-RF] [DS-UFL]
+    ("cap_between", ("J7", "1"), ("J3", "1"), 100e-9, "DC block between the U.FL passthrough and the coax centre"),
+    ("only", ("J7", "1"), {"C51"}, "nothing but the DC block on the U.FL side"),
+    ("gnd", [("J7", "2")], "U.FL ground lands"),
     ("lamps",), ("strip_link",), ("silk_lamps",), ("silk_j6",),
 ]
 
 PHYSICAL = [
+    "RF passthrough J3 <-> J7: measure S21/S11 with a VNA (U.FL pigtail), 100 kHz - 1.8 GHz",
     "EFM8BB52 register set-up (ADC0CF2 GNDSL = 0 so P0.1/FAULT_N is not the ADC ground, REFSL = VREF pin, gain 0.5, "
     "PCA CEX0 routed to P1.7) is from the Reference Manual, not the data sheet: bring-up steps 3b/6",
     "LED polarity in the JLC placement preview (EasyEDA symbols disagree on the anode pin number; CPL corrected by "

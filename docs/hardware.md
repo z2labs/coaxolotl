@@ -366,6 +366,20 @@ layers, every part on top.
 | 8 | FMN | FM notch, 10 k pull-down |
 | 9, 10 | GND | |
 
+**RF passthrough (J7, U.FL).** A U.FL jack (Hirose U.FL-R-SMT-1, C88373)
+sits on the J3 axis about 7 mm in from the SMA. An external RF switch filter
+bank can be inserted into the RTL-SDR's RF path this way: its output goes to J7,
+and the signal leaves through J3 to the RTL-SDR.
+- C51, a 100 nF DC block, keeps the coax bias off the bank. Shunt parts there
+  (HPF inductors, switch ports) would otherwise short the bias-T. Its reactance
+  is 12 Ω at 136 kHz (about 0.1 dB of loss) and about 5 Ω of ESL at 1.7 GHz.
+- The DC feed L5 and the beacon cap C47 tap the line on the J3 side of C51.
+- The line is a 50 Ω grounded CPWG: 1.4 mm wide, with a 0.3 mm gap to the GND
+  pour. B.Cu under it is solid GND, and a GND via fence runs either side.
+- With nothing on J7, the line is a 7 mm open stub, which is negligible up
+  to 1.8 GHz.
+- **VERIFY** S21 and S11 between J3 and J7 with a VNA and a U.FL pigtail.
+
 The board is checked by the digital twin in `hardware/twin` (README there):
 pad → net against the data sheets, the lamp map, the analog set-points against
 the firmware constants, mechanics and the JLC DFM rules. Design rules come from

@@ -5,6 +5,10 @@ Sources
               edge; lamp strip with a snap-off tab; J6 a 1x10 2.54 mm hole row
   [DOC-PANEL] docs/panel.md: the strip carries the 48 lamps on six registers
   [ISO-7045]  M3 pan head diameter 5.6 mm max -> 3.0 mm keep-out radius around a 3.2 mm mounting hole
+  [DS-UFL]    Hirose U.FL-R-SMT-1: 50 ohm, pad 1 centre contact
+  [OWNER-RF]  U.FL passthrough "on a short path" to the SMA (2026-12-09); CPWG impedance from Wadell, Transmission
+              Line Design Handbook, grounded coplanar waveguide (conformal mapping), FR-4 er 4.5, h 1.6 mm (JLC 2-layer),
+              gap = the 0.3 mm pour clearance of hardware/kicad_ctrl/coaxolotl.kicad_dru
   [HDR]       2.54 mm pin headers (J1, J4, J5, J6): pitch 2.54 mm on one line
 
 usage: twin_mech.py <board.kicad_pcb> [--selftest] [-q]       exit 0 / 1 FAIL / 2 input / 3 selftest
@@ -105,7 +109,62 @@ def check(B):
             if math.hypot(dx, dy) < HEAD_R:
                 near.append(f"{rp[0]}.{rp[1]} {math.hypot(dx, dy):.2f} mm from {hr}")
     ok(not near, "holes", f"no pad under an M3 head (r {HEAD_R:.1f} mm)" if not near else "under an M3 head: " + "; ".join(near[:6]))
+    rf_passthrough(B, rep)
     return rep
+
+
+def _K(k):
+    """complete elliptic integral of the first kind via the arithmetic-geometric mean"""
+    a, b = 1.0, math.sqrt(1 - k * k)
+    for _ in range(40):
+        a, b = (a + b) / 2, math.sqrt(a * b)
+    return math.pi / (2 * a)
+
+
+def cpwg_z0(w, s, h=1.6, er=4.5):
+    """grounded coplanar waveguide [OWNER-RF: Wadell]"""
+    k = w / (w + 2 * s); k3 = math.tanh(math.pi * w / (4 * h)) / math.tanh(math.pi * (w + 2 * s) / (4 * h))
+    r1 = _K(k) / _K(math.sqrt(1 - k * k)); r3 = _K(k3) / _K(math.sqrt(1 - k3 * k3))
+    ee = (1 + er * r3 / r1) / (1 + r3 / r1)
+    return 60 * math.pi / math.sqrt(ee) / (r1 + r3)
+
+
+RF_MAX = 8.0        # mm J3.1 -> J7.1 [OWNER-RF] "short path"
+RF_GAP = 0.3        # mm pour clearance (.kicad_dru)
+Z_OK = (45.0, 58.0)
+
+
+def rf_passthrough(B, rep):
+    ok = lambda c, m: rep.add("PASS" if c else "FAIL", "rf", m)
+    if ("J7", "1") not in B.padxy:
+        rep.add("FAIL", "rf", "J7 U.FL missing"); return
+    a, b = B.padxy[("J3", "1")], B.padxy[("J7", "1")]
+    d = math.dist(a, b)
+    ok(d <= RF_MAX, f"J3.1 -> J7.1 {d:.1f} mm (<= {RF_MAX:g} mm)")
+    nets = {B.pads[("J3", "1")], B.pads[("J7", "1")]}
+    x0, x1 = min(a[0], b[0]), max(a[0], b[0])
+    on = [sg for sg in B.segments if sg[6] in nets and sg[5] == "F.Cu" and abs(sg[1] - a[1]) < 0.05
+          and abs(sg[3] - a[1]) < 0.05 and abs(sg[0] - sg[2]) > 0.3]
+    cover = sum(abs(sg[2] - sg[0]) for sg in on)
+    ok(cover >= 0.6 * (x1 - x0), f"straight F.Cu line on the J3 axis covers {cover:.1f} of {x1 - x0:.1f} mm")
+    for sg in on:
+        z = cpwg_z0(sg[4], RF_GAP)
+        ok(Z_OK[0] <= z <= Z_OK[1], f"{sg[6]} w {sg[4]:.2f} mm, gap {RF_GAP} mm: Z0 {z:.1f} ohm")
+    # the gap must really be ground: no other net's copper within line edge + gap
+    bad = []
+    for sg in B.segments:
+        if sg[6] in nets or sg[6] == "GND" or sg[5] != "F.Cu":
+            continue
+        for ln in on:
+            lo, hi = min(ln[0], ln[2]), max(ln[0], ln[2])
+            for (px, py) in ((sg[0], sg[1]), (sg[2], sg[3]), ((sg[0] + sg[2]) / 2, (sg[1] + sg[3]) / 2)):
+                if lo <= px <= hi and abs(py - ln[1]) < ln[4] / 2 + RF_GAP + sg[4] / 2:
+                    bad.append(sg[6])
+    ok(not bad, "no foreign track in the CPWG gaps" if not bad else f"foreign tracks in the CPWG gap: {sorted(set(bad))}")
+    under = [sg[6] for sg in B.segments if sg[5] == "B.Cu" and sg[6] not in ("GND",) and
+             any(min(ln[0], ln[2]) - 0.5 <= (sg[0] + sg[2]) / 2 <= max(ln[0], ln[2]) + 0.5 and
+                 abs((sg[1] + sg[3]) / 2 - ln[1]) < ln[4] / 2 + 1.0 for ln in on)]
+    ok(not under, "B.Cu under the line is GND only" if not under else f"tracks under the RF line on B.Cu: {sorted(set(under))}")
 
 
 def _parts(B):
@@ -133,6 +192,15 @@ WITNESSES = [
     ("part under a screw head", lambda B: _move(B, "R1", B.holes[[h[3] for h in B.holes].index(3.2)][1] + 2 - B.at["R1"][0],
                                                 B.holes[[h[3] for h in B.holes].index(3.2)][2] - B.at["R1"][1]), "M3"),
     ("part on the bottom", lambda B: B.layer.__setitem__("C6", "B.Cu"), "bottom"),
+    ("U.FL 10 mm away", lambda B: _move(B, "J7", -10, 0), "J3.1 -> J7.1"),
+    ("RF line 0.4 mm wide", lambda B: B.segments.__setitem__(slice(None), [s[:4] + (0.4,) + s[5:] if s[6] ==
+                                       B.pads[("J7", "1")] else s for s in B.segments]), "Z0"),
+    ("signal track in the CPWG gap", lambda B: B.segments.append((B.padxy[("C51", "1")][0], B.padxy[("C51", "1")][1] - 1.0,
+                                       B.padxy[("C51", "2")][0], B.padxy[("C51", "1")][1] - 1.0, 0.2, "F.Cu", "/MCU/SENSE")),
+     "CPWG gap"),
+    ("track under the line on B.Cu", lambda B: B.segments.append((B.padxy[("C51", "1")][0], B.padxy[("C51", "1")][1],
+                                       B.padxy[("C51", "2")][0], B.padxy[("C51", "1")][1], 0.2, "B.Cu", "/MCU/SENSE")),
+     "under the RF line"),
 ]
 
 

@@ -121,6 +121,15 @@ def keepouts(board):
         x_a, x_b = min(xs) - 1.1, max(xs) + 1.1
         pts = [(x_a, y_a), (x_b, y_a), (x_b, y_b), (x_a, y_b)]
         out.append('    (keepout "" (polygon F.Cu 0 ' + " ".join(f"{x * 1000:.0f} {-y * 1000:.0f}" for x, y in pts) + "))")
+    # RF passthrough J3 -> C51 -> J7: no other net in the CPWG gaps on F.Cu, nothing cutting the GND under the line
+    # on B.Cu (the router only; the drawn line itself and the GND pour are not affected)
+    if "J7" in fps and "J3" in fps:
+        x_a = pcbnew.ToMM(fps["J7"].FindPadByNumber("1").GetPosition().x) - 2.2
+        x_b = pcbnew.ToMM(fps["J3"].FindPadByNumber("1").GetPosition().x) - 0.6
+        yc = pcbnew.ToMM(fps["J3"].FindPadByNumber("1").GetPosition().y)
+        for layer, hw in (("F.Cu", 1.0), ("B.Cu", 2.0)):
+            pts = [(x_a, yc - hw), (x_b, yc - hw), (x_b, yc + hw), (x_a, yc + hw)]
+            out.append(f'    (keepout "" (polygon {layer} 0 ' + " ".join(f"{x * 1000:.0f} {-y * 1000:.0f}" for x, y in pts) + "))")
     return "\n".join(out)
 
 

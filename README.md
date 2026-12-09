@@ -129,6 +129,7 @@ Source of truth: `firmware/src/hal_efm8bb52.c`; checked against the
 | 2 | N/C | | | |
 | EP | GND | | | the only ground pin |
 
+J7 (U.FL, RF passthrough to an external filter bank): centre via a 100 nF DC block to the J3 SMA centre.
 J6 (via row to a later RF board): 1 +3V3, 2 LNA_VCC, 3–5 SW_V1..V3,
 6 LNA_PATH, 7 LNA_PATH_OUT, 8 FMN, 9–10 GND.
 
