@@ -29,11 +29,17 @@ void     hal_beacon_off(void);           /* pin low, SYSCLK back to 3 MHz   */
 void     hal_wdt_kick(void);
 void     hal_idle(void);                 /* sleep until next interrupt      */
 void     hal_snooze(void);               /* deep sleep: edge or Timer4 wrap */
+/* telemetry UART (telem.h declares hal_uart_on / hal_uart_putc) */
+void     hal_uart_poll(void);            /* follow USB_DET: port on while a USB host is attached */
+uint8_t  hal_uart_busy(void);            /* bytes still going out */
 
 #ifdef __SDCC
 /* SDCC needs the ISR prototypes visible in the file that holds main() */
 void hal_isr_pmatch(void) __interrupt(8);
 void hal_isr_timer2(void) __interrupt(5);
+#if defined(MCU_BB52)
+void hal_isr_uart0(void) __interrupt(4);
+#endif
 #if defined(MCU_BB52) && CFG_SNOOZE
 void hal_isr_timer4(void) __interrupt(17);
 #endif

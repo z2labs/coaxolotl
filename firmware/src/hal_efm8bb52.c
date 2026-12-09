@@ -7,14 +7,15 @@
  *   P0.2 SENSE     in+ana  VCOAX divider: port-match wake (both edges) and
  *                       ADC0.0 at the same time (PRTDRV.COEX)
  *   P0.3 SCAP_ADC  ana  supercap / 2                 (ADC0.1)
- *   P0.4 TP_TX     out  UART0 TX test point, low     (bootloader UART)
- *   P0.5 TP_RX     in   UART0 RX test point
+ *   P0.4 TP_TX     out  UART0 TX -> 4k7 -> CH340C RXD (USB J8); low while no USB host
+ *   P0.5 TP_RX     in   UART0 RX <- 4k7 <- CH340C TXD (also the factory bootloader UART)
  *   P0.6 LNA_EN    out  TPS2553 EN        (10k pull-down: off in reset)
  *   P0.7 LNA_PATH  out  input SPDT U6, 1=LNA (10k pull-down: bypass)
  *   P1.0..2 SW_V1..3   both PE42582      (10k pull-downs: THRU in reset)
  *   P1.3 LNA_PATH_OUT out output SPDT U7, same polarity (10k pull-down)
  *   P1.4 FMN       out  FM notch SPDTs   (10k pull-down: out in reset)
- *   P1.5, P1.6     spare, driven low
+ *   P1.5 USB_DET   in   USB VBUS through 47k/68k: 1 = a USB host is on J8, telemetry on
+ *   P1.6           spare, driven low
  *   P1.7 BEACON    out  PCA CEX0 during a reply, low otherwise
  *   P2.0 LED_SER, P2.1 LED_SCK, P2.2 LED_RCK, P2.3 LED_OE_N (10k pull-up)
  *   P2.4 ILNA_ADC  ana  INA180A2 output              (ADC0.13)
@@ -37,6 +38,7 @@
 #include "hal.h"
 
 #define PIN_SENSE  0x04u
+#define PIN_USBDET 0x20u    /* P1.5 */
 #define PIN_FAULT  0x02u
 
 SBIT(LNA_EN,       0x86);   /* P0.6 */
@@ -70,6 +72,7 @@ static volatile uint16_t g_ms, g_hk_ms;
 #endif
 
 static const CODE uint8_t port_map[8] = BP_PORT_INIT;
+static void uart_drain(void);
 
 /* Timer4 runs from LFOSC0/8, asynchronous to SYSCLK. After a wake by
  * another source it is unreadable for up to 3 timer clocks (STSYNC). */
@@ -159,13 +162,13 @@ void hal_init(void)
 
     /* latches first: safe RF state, lamps dark, spares low */
     P0 = 0x2Fu;                         /* VREF, FAULT, SENSE, SCAP, RX high-Z; TX, LNA_EN, LNA_PATH low */
-    P1 = 0x00u;                         /* V=000 (THRU), LNA_PATH_OUT, FMN, BEACON low */
+    P1 = 0x20u;                         /* V=000 (THRU), LNA_PATH_OUT, FMN, BEACON low; P1.5 USB_DET input */
     P2 = 0x38u;                         /* lamp chain idle, OE_N=1, P2.4/P2.5 analog */
     P3 = 0x80u;                         /* P3.0..P3.4 low, C2D released */
     P0MDIN  = 0xF6u;                    /* P0.0 (VREF), P0.3 analog; P0.2 digital + ADC (COEX) */
     P0MDOUT = 0xD0u;                    /* P0.4, P0.6, P0.7 push-pull           */
     P1MDIN  = 0xFFu;
-    P1MDOUT = 0xFFu;
+    P1MDOUT = 0xDFu;                    /* all push-pull but P1.5 (USB_DET, open-drain high = input) */
     P2MDOUT = 0x4Fu;                    /* all but P2.4/P2.5 (analog) push-pull */
     P0SKIP  = 0xFFu;                    /* no crossbar peripherals              */
     P1SKIP  = 0xFFu;
@@ -413,6 +416,8 @@ static void t2_reload(uint16_t r)
 
 void hal_beacon_on(void)
 {
+    uart_drain();                       /* no byte half out across the clock switch */
+    CKCON0 = (uint8_t)((CKCON0 & 0xF4u) | CKCON0_SCA_DIV4);   /* Timer1 = SYSCLK/4: same baud at 24.5 MHz */
     CLKSEL = CLKSEL_HFOSC0_1;           /* 24.5 MHz: FLRT may stay 0 (< 25 MHz) */
     while (!(CLKSEL & CLKSEL_DIVRDY))
         ;
@@ -441,10 +446,105 @@ void hal_beacon_off(void)
     PCA0CPM0 = 0;
     XBR1   = 0x00u;                     /* P1.7 back to its latch (0): no DC into the pad */
     P1SKIP = 0xFFu;
+    uart_drain();
     CLKSEL = CLKSEL_HFOSC0_8;
     while (!(CLKSEL & CLKSEL_DIVRDY))
         ;
+    CKCON0 = (uint8_t)((CKCON0 & 0xF4u) | CKCON0_T1M);        /* Timer1 = SYSCLK again */
     t2_reload(T2_RELOAD);
+}
+
+/* ---- telemetry UART (telem.h) ---------------------------------------
+ * UART0 on its fixed pins P0.4 TX / P0.5 RX, 38400 8N1 from Timer1 in 8-bit auto-reload, TH1 = 256 - 40:
+ *   SYSCLK 3.0625 MHz direct (T1M = 1): 3.0625 MHz / (2 x 40) = 38281 Bd (-0.3 %)
+ *   SYSCLK 24.5 MHz / 4 while the beacon runs (T1M = 0, SCA = /4): the same 38281 Bd
+ * (Timer2 counts SYSCLK/12 through T2XCLK, not the SCA prescaler, so it is not affected.)
+ * The port is on only while USB_DET is high. With no USB host the TX pin stays at its latch (low): no current
+ * into an unpowered CH340C, nothing on the bias-T budget. */
+#define TX_N 128u
+static volatile uint8_t tx_buf[TX_N];
+static volatile uint8_t tx_h, tx_t, tx_busy, uart_en;
+
+void hal_isr_uart0(void) __interrupt(4)
+{
+    if (TI) {
+        TI = 0;
+        if (tx_t != tx_h) {
+            SBUF0 = tx_buf[tx_t];
+            tx_t = (uint8_t)((tx_t + 1u) & (TX_N - 1u));
+        } else {
+            tx_busy = 0;
+        }
+    }
+    if (RI)
+        RI = 0;                          /* no commands yet */
+}
+
+static void uart_set(uint8_t on)
+{
+    if (on) {
+        TR1 = 0;
+        CKCON0 = (uint8_t)((CKCON0 & 0xF4u) | CKCON0_T1M);
+        TMOD = (uint8_t)((TMOD & 0x0Fu) | TMOD_T1_8BIT_AR);
+        TH1 = (uint8_t)(256u - 40u);
+        TL1 = TH1;
+        TR1 = 1;
+        SCON0 = SCON0_REN;
+        tx_h = tx_t = 0;
+        tx_busy = 0;
+        XBR0 |= XBR0_URT0E;
+        ES0 = 1;
+    } else {
+        ES0 = 0;
+        XBR0 &= (uint8_t)~XBR0_URT0E;    /* P0.4 back to its latch: low */
+        SCON0 = 0;
+        TR1 = 0;
+        tx_busy = 0;
+    }
+    uart_en = on;
+}
+
+void hal_uart_poll(void)
+{
+    uint8_t on = (P1 & PIN_USBDET) ? 1u : 0u;
+    if (on != uart_en)
+        uart_set(on);
+}
+
+uint8_t hal_uart_on(void)
+{
+    return uart_en;
+}
+
+void hal_uart_putc(uint8_t c)
+{
+    uint8_t n;
+    if (!uart_en)
+        return;
+    n = (uint8_t)((tx_h + 1u) & (TX_N - 1u));
+    if (n == tx_t)
+        return;                          /* ring full: drop */
+    ES0 = 0;
+    if (!tx_busy) {
+        tx_busy = 1;
+        SBUF0 = c;
+    } else {
+        tx_buf[tx_h] = c;
+        tx_h = n;
+    }
+    ES0 = 1;
+}
+
+uint8_t hal_uart_busy(void)
+{
+    return (uint8_t)(uart_en && (tx_busy || tx_h != tx_t));
+}
+
+static void uart_drain(void)
+{
+    uint16_t guard;
+    for (guard = 0; hal_uart_busy() && guard < 60000u; guard++)
+        ;                                /* <= 128 bytes at 38 kBd: 34 ms */
 }
 
 /* ------------------------------------------------------------------ */
@@ -463,6 +563,10 @@ void hal_idle(void)
 void hal_snooze(void)
 {
 #if CFG_SNOOZE
+    if (hal_uart_busy()) {               /* Snooze stops SYSCLK: let the line finish first */
+        hal_idle();
+        return;
+    }
     TR2 = 0;
     if (e_head == e_tail && !g_hk) {     /* nothing arrived meanwhile */
         PCON1 |= PCON1_SNOOZE;          /* SYSCLK is HFOSC0 (/8): allowed */

@@ -19,6 +19,7 @@
 #include "panel.h"
 #include "beacon.h"
 #include "nvlog.h"
+#include "telem.h"
 #include "hal.h"
 
 static dec_t   dec;
@@ -29,6 +30,7 @@ static void pump(uint8_t ev, uint16_t now)
 {
     while (ev != EV_NONE) {
         app_event(&app, ev, &dec, now);
+        telem_event(ev, &dec, &app, now);
         ev = dec_poll(&dec, now);
     }
 }
@@ -72,6 +74,7 @@ static void reply(void)
 
     hal_measure(&vc, &sc, &ia, &it);
     app_measure(&app, vc, sc, ia, it);
+    telem_meas(&app, hal_now());
     bcn_build(pkt, &app);
     app.reply = REPLY_NONE;
     refresh();
@@ -96,8 +99,10 @@ void main(void)
     uint8_t lvl;
 
     hal_init();
+    hal_uart_poll();
     now = hal_now();
     app_init(&app, now, hal_reset_abnormal());
+    telem_boot(hal_reset_abnormal());
     nv_load(&nv, CFG_DEFAULT_PANEL);
     app_set_panel(&app, nv.panel);
     app_set_cal(&app, nv.cal);
@@ -107,6 +112,7 @@ void main(void)
 
     for (;;) {
         hal_wdt_kick();
+        hal_uart_poll();
 
         while (hal_edge_pop(&lvl, &te))
             pump(dec_edge(&dec, lvl, te), te);
@@ -114,14 +120,17 @@ void main(void)
         now = hal_now();
         pump(dec_poll(&dec, now), now);
 
-        if (hal_take_fault())
+        if (hal_take_fault()) {
             app_fault(&app);
+            telem_trip(now);
+        }
 
         if (hal_take_hk() || (uint16_t)(now - t_meas) >= T_MEAS_ACT) {
             t_meas = now;
-            if (hal_sense()) {
+            if (hal_sense() || hal_uart_on()) {   /* on the USB supply there may be no bias at all */
                 hal_measure(&vc, &sc, &ia, &it);
                 app_measure(&app, vc, sc, ia, it);
+                telem_meas(&app, now);
             }
         }
 

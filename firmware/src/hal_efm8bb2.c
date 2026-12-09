@@ -442,3 +442,9 @@ void hal_snooze(void)
     hal_idle();
 #endif
 }
+
+/* ---- telemetry UART: not wired on the RF board (no USB port) -------- */
+void hal_uart_poll(void) {}
+uint8_t hal_uart_on(void) { return 0; }
+void hal_uart_putc(uint8_t c) { (void)c; }
+uint8_t hal_uart_busy(void) { return 0; }

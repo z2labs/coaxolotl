@@ -502,6 +502,68 @@ static void test_budget(void)
     CHECK(worst <= 24, "LED budget: %d lamps > 24", worst);
 }
 
+
+/* ---- UART telemetry (telem.c) -------------------------------------- */
+static int count_lines(const char *tag)
+{
+    int n = 0;
+    const char *p = tlm_buf;
+    while (*p) {
+        if (strncmp(p, tag, strlen(tag)) == 0)
+            n++;
+        p = strchr(p, '\n');
+        if (!p)
+            break;
+        p++;
+    }
+    return n;
+}
+
+static void test_telemetry(void)
+{
+    int n;
+    double t;
+    const char *f;
+
+    /* no USB host: nothing goes out */
+    tlm_reset(0);
+    sim_defaults();
+    one_frame(0x15, G0, G1, ON);
+    CHECK(tlm_len == 0, "telemetry silent without a USB host (%zu bytes)", tlm_len);
+
+    /* USB host attached: boot line, one F line with the payload, measurement lines, all CR LF */
+    tlm_reset(1);
+    telem_boot(0);
+    sim_defaults();
+    n = 0; E[n++] = (edge_t){ 0, 1 };
+    t = add_frame(E, &n, 400, 0x15, G0, G1, ON);
+    sim_run(&S, E, n, t + 2500);
+    CHECK(strncmp(tlm_buf, "B " TELEM_VER " host rst=0\r\n", strlen("B " TELEM_VER " host rst=0\r\n")) == 0,
+          "boot line: %.24s", tlm_buf);
+    CHECK(count_lines("F ") == 1, "one F line per good frame (%d)\n%s", count_lines("F "), tlm_buf);
+    f = strstr(tlm_buf, "F ");
+    CHECK(f && strstr(f, " p=15 ") != NULL, "F line carries the payload: %.60s", f ? f : "-");
+    CHECK(count_lines("M ") >= 2, "measurement lines (%d)", count_lines("M "));
+    CHECK(strstr(tlm_buf, "vc=4300 sc=3900 il=100 it=140 s=") != NULL, "M line values: %s", tlm_buf);
+    {
+        size_t i; int bare = 0;
+        for (i = 0; i < tlm_len; i++)
+            if (tlm_buf[i] == '\n' && (i == 0 || tlm_buf[i - 1] != '\r'))
+                bare++;
+        CHECK(bare == 0, "every line ends CR LF (%d bare LF)", bare);
+    }
+
+    /* a flipped data bit: the X line names CHK */
+    tlm_reset(1);
+    sim_defaults(); n = 0; E[n++] = (edge_t){ 0, 1 };
+    t = add_frame(E, &n, 400, 0x2A, G0, G1, ON);
+    { int i; for (i = 2 + 2 * 4; i < n; i++) E[i].t += 30; }
+    sim_run(&S, E, n, t + 600);
+    CHECK(count_lines("X ") == 1 && strstr(tlm_buf, "X ") && strstr(strstr(tlm_buf, "X "), " CHK "),
+          "X line names the error: %s", tlm_buf);
+    tlm_reset(0);
+}
+
 int main(void)
 {
     printf("Coaxolotl host tests (TICK_HZ=%u)\n", TICK_HZ);
@@ -514,6 +576,7 @@ int main(void)
     test_measure_cal();
     test_nvlog();
     test_budget();
+    test_telemetry();
     printf("%s: %d/%d checks passed\n", fails ? "FAILED" : "OK", checks - fails, checks);
     return fails ? 1 : 0;
 }

@@ -34,6 +34,12 @@ SFR(PCON1,    0xCD);   /* 7.9.2  */
 
 /* ---- page 0x00 (most also on 0x10/0x20/0x30) ----------------------- */
 SFR(CKCON0,   0x8E);
+SFR(TCON,     0x88);   /* UART telemetry: Timer1 baud generator */
+SFR(TMOD,     0x89);
+SFR(TL1,      0x8B);
+SFR(TH1,      0x8D);
+SFR(SCON0,    0x98);
+SFR(SBUF0,    0x99);
 SFR(P0MDOUT,  0xA4);
 SFR(P1MDOUT,  0xA5);
 SFR(P2MDOUT,  0xA6);   /* pages 0x00, 0x20 (0x10: CKCON1)   */
@@ -103,8 +109,19 @@ SBIT(CR,      0xDE);  /* PCA0CN0.6 */
 SBIT(ADEN,    0xEF);  /* ADC0CN0.7 */
 SBIT(ADINT,   0xED);  /* ADC0CN0.5 */
 SBIT(ADBUSY,  0xEC);  /* ADC0CN0.4 */
+SBIT(ES0,     0xAC);  /* IE.4      */
+SBIT(TR1,     0x8E);  /* TCON.6    */
+SBIT(TI,      0x99);  /* SCON0.1   */
+SBIT(RI,      0x98);  /* SCON0.0   */
+
+#define XBR0_URT0E       0x01   /* UART0 on its fixed pins P0.4 TX / P0.5 RX */
+#define CKCON0_T1M       0x08   /* Timer1 from SYSCLK                      */
+#define CKCON0_SCA_DIV4  0x01   /* prescaled timers: SYSCLK/4              */
+#define TMOD_T1_8BIT_AR  0x20   /* Timer1 mode 2: 8-bit auto-reload        */
+#define SCON0_REN        0x10
 
 /* ---- interrupt vectors (table 6.1) -------------------------------- */
+#define UART0_IRQn   4
 #define TIMER2_IRQn  5
 #define PMATCH_IRQn  8
 #define TIMER4_IRQn  17

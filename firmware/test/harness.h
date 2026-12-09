@@ -16,6 +16,7 @@
 #include "panel.h"
 #include "beacon.h"
 #include "nvlog.h"
+#include "telem.h"
 
 /* ---- flash page emulation for nvlog (writes only clear bits) ------- */
 static uint8_t nv_page[NV_PAGE_SIZE];
@@ -33,6 +34,14 @@ void hal_nv_write(uint16_t i, uint8_t b)
     nv_page[i] &= b;
 }
 void hal_nv_erase(void) { if (nv_cut == 0) return; memset(nv_page, 0xFF, sizeof nv_page); nv_erases++; }
+
+/* ---- telemetry UART capture (hal_uart_* of the HAL) ---------------- */
+static char tlm_buf[1 << 16];
+static size_t tlm_len;
+static int tlm_attached;                     /* "USB host on J8" */
+uint8_t hal_uart_on(void) { return (uint8_t)tlm_attached; }
+void hal_uart_putc(uint8_t c) { if (tlm_attached && tlm_len + 1 < sizeof tlm_buf) { tlm_buf[tlm_len++] = (char)c; tlm_buf[tlm_len] = 0; } }
+static void tlm_reset(int attached) { tlm_len = 0; tlm_buf[0] = 0; tlm_attached = attached; }
 
 typedef struct { double t; int lvl; } edge_t;     /* t in ms */
 
@@ -100,6 +109,7 @@ static void sim_pump(sim_t *s, uint8_t ev, uint16_t now, double t_ms)
             printf("\n");
         }
         app_event(&s->app, ev, &s->dec, now);
+        telem_event(ev, &s->dec, &s->app, now);       /* main.c: pump() */
         ev = dec_poll(&s->dec, now);
     }
 }
@@ -138,8 +148,10 @@ static void sim_run(sim_t *s, const edge_t *e, int n, double t_end)
         }
         if (t >= next_meas) {
             next_meas = t + 1000.0;
-            if (s->dec.level)
+            if (s->dec.level || hal_uart_on()) {
                 app_measure(&s->app, s->vc_mv, s->scap_mv, s->i_ma, s->it_ma);
+                telem_meas(&s->app, now);
+            }
         }
         app_tick(&s->app, now);
         if (bcn_due(&s->app, &s->dec)) {               /* main.c: reply() */
