@@ -1089,6 +1089,22 @@ def sheet_ctrl(lib) -> DSheet:
         s.intent("Back-channel tap: 3rd harmonic 36.75 MHz at about -65 dBm into the coax (R31 sets it). "
                  "Firmware names R_BCN1-3 = R31-R33, C_BCN = C47.", X + 2.54, yb + 15.24)
 
+        # RF passthrough (owner 2026-12-09): U.FL J7 right next to J3, so an external RF switch filter bank can sit
+        # in the RTL-SDR's RF path (bank output -> J7 -> J3 -> RTL-SDR). C51 keeps the coax bias off the bank: a
+        # bank with shunt elements (HPF inductors, switch ports) would short the bias-T. 100 nF: 12 R at 136 kHz,
+        # about 0.1 dB; 50 R CPWG on the board, J3 centre -> C51 -> J7 in about 6 mm.
+        yu = y1 + 12.7
+        s.add(Part("J7", "Connector:Conn_Coaxial", "U.FL(RF_EXT)", X + 66.04, yu, 0,
+                   "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical", {"1": "RF_EXT", "2": "GND"},
+                   {"MPN": "U.FL-R-SMT-1(10)", "Place": "J3.1"}, mirror=True, txt=(X + 66.04, yu - 6.35, None)))
+        s.add(C("C51", "100nF/16V/10%", X + 73.66, yu, "RF_EXT", "COAX", rot=90, Place="J3.1",
+                Note="DC block of the RF passthrough", txt=(X + 73.66, yu - 3.81, None)))
+        s.w(s.pt("J7", "1"), s.pt("C51", "1"))
+        s.w(s.pt("C51", "2"), (s.pt("J3", "1")[0], yu))
+        s.gnd("J7", "2")
+        s.intent("RF passthrough: external filter bank -> J7 U.FL -> C51 100 nF -> J3 (RTL-SDR); 50 R CPWG, "
+                 "about 6 mm.", X + 2.54, yb + 18.42)
+
     # RF switch control lines: pull-downs (safe state while the MCU is in reset) and the via row to the RF board
     s.zone = "DIGITAL"
     X2 = 152.4
