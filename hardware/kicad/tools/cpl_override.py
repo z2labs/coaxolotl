@@ -11,6 +11,11 @@ fit turns those parts round. For every D* part whose EasyEDA symbol (easyeda_cac
 the JLC rotation gets +180. CATHODE_NOT_PAD1 overrides parts whose symbol and land pattern disagree (the land
 pattern's cathode mark wins: JLC places by it).
 
+Pin 1 of symmetric 6-pad packages: when the by-number fit misses jlc_rotfix's tolerance it falls back to a geometry
+fit, and six symmetric pads fit equally well at 0 and 180 deg, so pin 1 can come out reversed. PIN1_FLIP lists the
+LCSC parts whose JLC preview (owner's screenshot 2026-12-09: pin-1 dot and body mark opposite our pad 1) showed it;
+any other "by geometry" fit is printed as unverified, to be checked in the JLC preview.
+
     python3 cpl_override.py <jlc dir>        rewrites <name>_cpl_jlc*.csv in place (reads <name>_pos_kicad.csv)
 """
 import csv, glob, math, os, re, sys
@@ -54,6 +59,10 @@ for row in (csv.DictReader(open(bomf[0], encoding="utf-8")) if bomf else []):
 # identical land pattern of KT-0603Y (C2287) has the mark at pad 2 too and calls pin 2 K. JLC places by the land
 # pattern's mark, so the mark decides: value = True when the marked cathode is NOT pad 1.
 CATHODE_NOT_PAD1 = {"C965800": True}
+PIN1_FLIP = {"C2869734": "LM66100DCKR SC-70-6", "C55266": "TPS2553DBVR SOT-23-6"}
+for ref, code in lcsc_of.items():
+    if code in PIN1_FLIP:
+        OV.setdefault(ref, None)
 FLIP = set()
 for ref, code in lcsc_of.items():
     if re.fullmatch(r"D\d+", ref) and CATHODE_NOT_PAD1.get(code, pin1_is_anode(code)):
@@ -61,12 +70,19 @@ for ref, code in lcsc_of.items():
 for f in glob.glob(os.path.join(D, "*_cpl_jlc*.csv")):
     rows = list(csv.reader(open(f, encoding="utf-8")))
     for r in rows[1:]:
-        if r and r[0] in OV:
+        if r and r[0] in OV and OV[r[0]] is None:            # PIN1_FLIP
+            r[4] = f"{(float(r[4]) + 180) % 360:g}"
+        elif r and r[0] in OV:
             r[1], r[2], r[4] = OV[r[0]]
         elif r and r[0] in FLIP and r[4] != "":
             r[4] = f"{(float(r[4]) + 180) % 360:g}"
     with open(f, "w", newline="", encoding="utf-8") as fh:
         csv.writer(fh).writerows(rows)
 for k, v in OV.items():
-    print(k, v)
+    print(k, v if v else f"pin 1 rotated 180 ({PIN1_FLIP[lcsc_of[k]]})")
+rep = os.path.join(D, "rotfix_report.csv")
+if os.path.exists(rep):
+    geo = [r["Designator"] for r in csv.DictReader(open(rep, encoding="utf-8"))
+           if "by geometry" in r.get("Matched by", "") and lcsc_of.get(r["Designator"]) not in PIN1_FLIP]
+    print("WARNING pin 1 unverified (geometry fit, check the JLC preview):", ", ".join(geo) if geo else "none")
 print("diode cathode mark not on pad 1 in EasyEDA, rotated 180:", ", ".join(sorted(FLIP, key=lambda s: int(s[1:]))) or "none")
