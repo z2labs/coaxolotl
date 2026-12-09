@@ -9,6 +9,9 @@ Sources
   [OWNER-RF]  U.FL passthrough "on a short path" to the SMA (2026-12-09); CPWG impedance from Wadell, Transmission
               Line Design Handbook, grounded coplanar waveguide (conformal mapping), FR-4 er 4.5, h 1.6 mm (JLC 2-layer),
               gap = the 0.3 mm pour clearance of hardware/kicad_ctrl/coaxolotl.kicad_dru
+  [HRO-C]     HRO TYPE-C-31-M-12 body 8.94 x 7.30 mm, mouth on the footprint +y face at +3.65 mm (KiCad 10 footprint
+              USB_C_Receptacle_HRO_TYPE-C-31-M-12, Fab outline, after the maker drawing it cites); a plug only seats
+              when the mouth reaches the board edge: flush to 0.6 mm proud; [OWNER-USB] J8 on an edge for debug/flash
   [HDR]       2.54 mm pin headers (J1, J4, J5, J6): pitch 2.54 mm on one line
 
 usage: twin_mech.py <board.kicad_pcb> [--selftest] [-q]       exit 0 / 1 FAIL / 2 input / 3 selftest
@@ -82,6 +85,19 @@ def check(B):
                    for a, b in zip(pts, pts[1:]))
         ok(all(abs(x - PITCH) < 0.01 for x in d) and line, "header",
            f"{ref}: {n} pins at {min(d):.3f}-{max(d):.3f} mm on one line")
+    # ---- J8 USB-C mouth on a board edge [HRO-C]
+    if "J8" in B.at:
+        fx, fy, rot = B.at["J8"]
+        sn, cs = math.sin(math.radians(rot)), math.cos(math.radians(rot))
+        mx, my = fx + USB_FRONT * sn, fy + USB_FRONT * cs              # mouth centre, same transform as the pads
+        dx, dy = round(sn), round(cs)                                   # outward direction of the mouth
+        edge = {(-1, 0): x0, (1, 0): x1, (0, -1): y0, (0, 1): y1}.get((dx, dy))
+        if edge is None:
+            rep.add("FAIL", "J8", f"USB-C mouth not square to an edge (rot {rot:g})")
+        else:
+            proud = (edge - mx) * -dx if dx else (edge - my) * -dy     # > 0: mouth beyond the edge
+            ok(-USB_INBOARD <= proud <= USB_PROUD, "J8",
+               f"USB-C mouth at the board edge: {proud:+.2f} mm proud (allowed {-USB_INBOARD:+g}..{USB_PROUD:+g})")
     # ---- J3 edge launch
     if ("J3", "1") in B.padxy:
         cy = B.padxy[("J3", "1")][1]
@@ -129,6 +145,7 @@ def cpwg_z0(w, s, h=1.6, er=4.5):
     return 60 * math.pi / math.sqrt(ee) / (r1 + r3)
 
 
+USB_FRONT, USB_PROUD, USB_INBOARD = 3.65, 0.6, 0.0   # [HRO-C]
 RF_MAX = 8.0        # mm J3.1 -> J7.1 straight [OWNER-RF] "short path"
 RF_LEN = 14.0       # mm of drawn line at most
 RF_GAP = 0.3        # mm pour clearance (.kicad_dru)
@@ -199,6 +216,8 @@ WITNESSES = [
     ("part under a screw head", lambda B: _move(B, "R1", B.holes[[h[3] for h in B.holes].index(3.2)][1] + 2 - B.at["R1"][0],
                                                 B.holes[[h[3] for h in B.holes].index(3.2)][2] - B.at["R1"][1]), "M3"),
     ("part on the bottom", lambda B: B.layer.__setitem__("C6", "B.Cu"), "bottom"),
+    ("USB-C 2 mm inboard", lambda B: _move(B, "J8", 2, 0), "USB-C mouth"),
+    ("USB-C facing into the board", lambda B: B.at.__setitem__("J8", B.at["J8"][:2] + (90.0,)), "USB-C mouth"),
     ("U.FL 10 mm away", lambda B: _move(B, "J7", -10, 0), "J3.1 -> J7.1"),
     ("RF line 0.4 mm wide", lambda B: B.segments.__setitem__(slice(None), [s[:4] + (0.4,) + s[5:] if s[6] ==
                                        B.pads[("J3", "1")] and s[4] > 1.0 else s for s in B.segments]), "Z0"),
