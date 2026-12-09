@@ -304,6 +304,14 @@ WITNESSES = [
     ("U.FL signal and ground swapped", lambda B: _swap(B, ("J7", "1"), ("J7", "2")), "U.FL"),
     ("DC block shorted", lambda B: _set(B, ("J7", "1"), B.pads[("J3", "1")]), "DC block"),
     ("MCP1700 in/out swapped", lambda B: _swap(B, ("U4", "2"), ("U4", "3")), "LDO"),
+    ("CH340C TXD/RXD swapped", lambda B: _swap(B, ("U21", "2"), ("U21", "3")), "CH340C TXD"),
+    ("USB-C shell floating", lambda B: _set(B, ("J8", "SH"), ""), "shell"),
+    ("USB supply jumper shorted", lambda B: [_set(B, rp, B.pads[("J8", "A4")]) for rp in (("JP1", "2"), ("D6", "2"))],
+     "a break"),
+    ("CH340C on the MCU 3V3", lambda B: [_set(B, ("U21", p), B.pads[("U5", "3")]) for p in ("4", "16")], "CH340C VCC"),
+    ("auto-boot collectors crossed", lambda B: _swap(B, ("Q1", "3"), ("Q2", "3")), "auto-boot"),
+    ("CC1 Rd 10 k", lambda B: B.val.__setitem__("R37", "10k/1%"), "CC1 Rd"),
+    ("USB_DET divider missing its bottom", lambda B: _set(B, ("R44", "2"), ""), "USB_DET"),
 ]
 
 

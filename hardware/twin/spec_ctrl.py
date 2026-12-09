@@ -35,6 +35,18 @@ Sources
   [OWNER-RF]  owner's request 2026-12-09: a U.FL in passthrough next to the SMA, so an external RF switch filter bank
               can sit in the RTL-SDR's RF path; the coax bias must not reach the bank (shunt parts there would short
               the bias-T), hence a series DC block
+  [DS-CH340]  WCH CH340 data sheet (CH340C, SOP-16): 1 GND, 2 TXD, 3 RXD, 4 V3 (tie to VCC at 3.3 V), 5 UD+, 6 UD-,
+              7/8 not used on the C (internal clock), 9 CTS#, 10 DSR#, 11 RI#, 12 DCD#, 13 DTR#, 14 RTS#, 15 R232
+              (high = RS232 polarity; GND for TTL), 16 VCC 3.1-5.5 V
+  [USB-C]     USB Type-C Cable and Connector Specification rel. 2.x, receptacle pin-out (Table 3-4: A1/A12/B1/B12 GND,
+              A4/A9/B4/B9 VBUS, A5 CC1, B5 CC2, A6/B6 D+, A7/B7 D-, A8/B8 SBU) and a UFP sink presents Rd = 5.1 k on
+              each CC; KiCad 10 names the shell pad SH (symbol and HRO TYPE-C-31-M-12 footprint)
+  [DS-LC6]    ST USBLC6-2SC6 data sheet, SOT23-6 pin-out: 1 I/O1, 2 GND, 3 I/O2, 4 I/O2, 5 VBUS, 6 I/O1 (pins 1/6 and
+              3/4 are the two through-lines)
+  [DS-3904]   MMBT3904 SOT-23 pin-out (onsemi/CJ): 1 B, 2 E, 3 C
+  [OWNER-USB] owner's request 2026-12-09: USB connector for debug and flashing; its supply interruptible with a
+              classic jumper so the box can run from USB when something is wrong, and must not disturb the bias-T
+              supply (and its current measurement) when the UART is used with the coax powering the box
   [KICAD]     KiCad library convention: diode, TVS and LED pad 1 = cathode
   [DOC-HW]    docs/hardware.md: power tree (coax -> DC feed chokes -> VCOAX: bleeder, PWR lamp, sense divider, ideal
               diode -> VMAIN -> TPS2553 -> 0.39 R -> LNA_VCC; ferrite -> lamps; 100R/BAT54 -> 330 uF and 220R/BAT54 ->
@@ -58,14 +70,21 @@ INA180 = {"OUT": "1", "GND": "2", "IN+": "3", "IN-": "4", "VS": "5"}            
 MCP1700 = {"GND": "1", "VOUT": "2", "VIN": "3"}                                                      # [DS-1700]
 HC595 = {"Q1": "1", "Q2": "2", "Q3": "3", "Q4": "4", "Q5": "5", "Q6": "6", "Q7": "7", "GND": "8", "Q7S": "9",
          "MR": "10", "SHCP": "11", "STCP": "12", "OE": "13", "DS": "14", "Q0": "15", "VCC": "16"}     # [DS-595]
+CH340C = {"GND": "1", "TXD": "2", "RXD": "3", "V3": "4", "UD+": "5", "UD-": "6", "CTS": "9", "DSR": "10",
+          "RI": "11", "DCD": "12", "DTR": "13", "RTS": "14", "R232": "15", "VCC": "16"}               # [DS-CH340]
+USBC = {"GND": ["A1", "A12", "B1", "B12"], "VBUS": ["A4", "A9", "B4", "B9"], "CC1": "A5", "CC2": "B5",
+        "DP": ["A6", "B6"], "DM": ["A7", "B7"], "SBU1": "A8", "SBU2": "B8", "SHIELD": "SH"}          # [USB-C]
+LC6 = {"IO1": "1", "GND": "2", "IO2": "3", "IO2b": "4", "VBUS": "5", "IO1b": "6"}                    # [DS-LC6]
+NPN = {"B": "1", "E": "2", "C": "3"}                                                                 # [DS-3904]
 DIODE = {"K": "1", "A": "2"}                                                                         # [KICAD] [DS-BAT54]
 RN_PAIRS = (("1", "8"), ("2", "7"), ("3", "6"), ("4", "5"))                                          # [DS-4D03]
 
 # our refdes for the parts the sources describe
 U_MCU, U_IDEAL, U_LSW, U_ILNA, U_LDO, U_ITOT = "U5", "U1", "U2", "U3", "U4", "U20"
+U_UART, U_ULDO, U_ESD, J_USB = "U21", "U22", "U23", "J8"
 REGS = ["U14", "U15", "U16", "U17", "U18", "U19"]                     # [DOC-PANEL] chain order, U14 at the MCU
 PINTABLES = {U_MCU: BB52, U_IDEAL: LM66100, U_LSW: TPS2553, U_ILNA: INA180, U_ITOT: INA180, U_LDO: MCP1700,
-             **{r: HC595 for r in REGS}}
+             U_UART: CH340C, U_ULDO: MCP1700, U_ESD: LC6, "Q1": NPN, "Q2": NPN, **{r: HC595 for r in REGS}}
 
 # ---------------------------------------------------------------- lamps [DOC-PANEL]
 BANDS = ["THRU", "LF", "160/80", "60-30", "20-10", "6/4m", "2m/AIR", "70/23cm"]                     # bandplan.json
@@ -189,10 +208,43 @@ A = [
     ("cap_between", ("J7", "1"), ("J3", "1"), 100e-9, "DC block between the U.FL passthrough and the coax centre"),
     ("only", ("J7", "1"), {"C51"}, "nothing but the DC block on the U.FL side"),
     ("gnd", [("J7", "2")], "U.FL ground lands"),
+    # ---- USB debug / flash port [OWNER-USB] [USB-C] [DS-CH340] [DS-LC6] [DS-1700] [DS-3904] [AN945]
+    ("same", [(J_USB, p) for p in USBC["VBUS"]] + [(U_ULDO, "VIN"), (U_ESD, "VBUS"), ("JP1", "1")],
+     "USB VBUS: all four receptacle pins, the USB-side LDO, the ESD array and the supply jumper"),
+    ("gnd", [(J_USB, p) for p in USBC["GND"]] + [(J_USB, USBC["SHIELD"])], "USB-C GND pins and shell grounded"),
+    ("res_gnd", (J_USB, USBC["CC1"]), 5100, "CC1 Rd 5.1 k: a sink, so a C-C cable turns VBUS on"),
+    ("res_gnd", (J_USB, USBC["CC2"]), 5100, "CC2 Rd 5.1 k (flipped plug)"),
+    ("nc", (J_USB, USBC["SBU1"]), "SBU1 unused"), ("nc", (J_USB, USBC["SBU2"]), "SBU2 unused"),
+    ("same", [(J_USB, p) for p in USBC["DP"]] + [(U_UART, "UD+"), (U_ESD, "IO1"), (U_ESD, "IO1b")],
+     "D+: both plug orientations, CH340C UD+, ESD line 1"),
+    ("same", [(J_USB, p) for p in USBC["DM"]] + [(U_UART, "UD-"), (U_ESD, "IO2"), (U_ESD, "IO2b")],
+     "D-: both plug orientations, CH340C UD-, ESD line 2"),
+    ("diff", [(U_UART, "UD+"), (U_UART, "UD-")], "D+ and D- are separate nets"),
+    ("gnd", [(U_ESD, "GND"), (U_UART, "GND"), (U_ULDO, "GND"), (U_UART, "R232")], "ESD, CH340C, LDO ground; R232 low (TTL)"),
+    ("same", [(U_ULDO, "VOUT"), (U_UART, "VCC"), (U_UART, "V3")], "CH340C VCC and V3 on its own 3.3 V LDO from VBUS"),
+    ("diff", [(U_ULDO, "VOUT"), M("VDD")], "USB bridge rail separate from the MCU 3V3: the bridge never loads the coax supply"),
+    ("diff", [(J_USB, "A4"), (U_IDEAL, "VOUT")], "VBUS not tied straight to VMAIN"),
+    ("diff", [(J_USB, "A4"), (U_IDEAL, "VIN")], "VBUS never reaches VCOAX/the coax"),
+    ("same", [("JP1", "2"), ("D6", "A")], "supply jumper -> Schottky anode"),
+    ("diff", [("JP1", "1"), ("JP1", "2")], "supply jumper is a break, not a short (owner: interruptible USB supply)"),
+    ("same", [("D6", "K"), (U_IDEAL, "VOUT")], "Schottky cathode on VMAIN (after the ideal diode: no back-feed into the coax)"),
+    ("part", "D6", "B5819W", "USB OR-ing diode is a Schottky"),
+    ("res_between", (U_UART, "TXD"), M("P0.5"), 4700, "CH340C TXD -> 4k7 -> UART0 RX (P0.5)"),
+    ("res_between", M("P0.4"), (U_UART, "RXD"), 4700, "UART0 TX (P0.4) -> 4k7 -> CH340C RXD"),
+    ("res_between", (U_UART, "DTR"), ("Q1", "B"), 10000, "auto-boot: DTR# -> 10 k -> Q1 base"),
+    ("same", [("Q1", "E"), (U_UART, "RTS")], "auto-boot: Q1 emitter on RTS#"),
+    ("same", [("Q1", "C"), M("RST")], "auto-boot: Q1 collector pulls RSTb"),
+    ("res_between", (U_UART, "RTS"), ("Q2", "B"), 10000, "auto-boot: RTS# -> 10 k -> Q2 base"),
+    ("same", [("Q2", "E"), (U_UART, "DTR")], "auto-boot: Q2 emitter on DTR#"),
+    ("same", [("Q2", "C"), M("C2D")], "auto-boot: Q2 collector pulls C2D (low at reset = factory UART bootloader)"),
+    ("divider", (J_USB, "A4"), M("P1.5"), 47000, 68000, "VBUS -> 47 k / 68 k -> USB_DET (P1.5)"),
     ("lamps",), ("strip_link",), ("silk_lamps",), ("silk_j6",),
 ]
 
 PHYSICAL = [
+    "USB port: enumerates as CH340 with JP1 open and the coax powering the box; ITOT unchanged (+-1 mA) with the "
+    "cable plugged/unplugged; JP1 fitted runs the box from USB without the bias-T; coax_uart.py --boot enters the "
+    "factory bootloader",
     "RF passthrough J3 <-> J7: measure S21/S11 with a VNA (U.FL pigtail), 100 kHz - 1.8 GHz",
     "EFM8BB52 register set-up (ADC0CF2 GNDSL = 0 so P0.1/FAULT_N is not the ADC ground, REFSL = VREF pin, gain 0.5, "
     "PCA CEX0 routed to P1.7) is from the Reference Manual, not the data sheet: bring-up steps 3b/6",

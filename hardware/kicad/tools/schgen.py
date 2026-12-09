@@ -102,6 +102,11 @@ def uid() -> str:
 # symbol libraries
 
 
+# pin numbers renamed after loading, so a symbol from an older library matches the current footprint: KiCad 9/10
+# renamed the USB-C receptacle shield from S1 to SH in both the symbol and the HRO footprint (no-op on a new library)
+PIN_RENAME = {"Connector:USB_C_Receptacle_USB2.0_16P": {"S1": "SH"}}
+
+
 class Library:
     def __init__(self, extra: List[pathlib.Path] = ()):
         self.files: Dict[str, pathlib.Path] = {}
@@ -142,6 +147,15 @@ class Library:
                 out.insert(2, p)
             node = out
         node = [node[0], lib_id] + [e for e in node[2:] if not (isinstance(e, list) and e[0] == "extends")]
+        ren = PIN_RENAME.get(lib_id)
+        if ren:
+            def walk(n):
+                for e in n:
+                    if isinstance(e, list) and e and e[0] == "number" and len(e) > 1 and e[1] in ren:
+                        e[1] = ren[e[1]]
+                    elif isinstance(e, list):
+                        walk(e)
+            walk(node)
         self.cache[lib_id] = node
         return node
 

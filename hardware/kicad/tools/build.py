@@ -585,7 +585,7 @@ def usb_debug(s):
     s.add(Part("J8", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C(DEBUG)", 271.78, 99.06, 0,
                "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
                {"A4": "VBUS", "A9": "VBUS", "B4": "VBUS", "B9": "VBUS", "A1": "GND", "A12": "GND", "B1": "GND",
-                "B12": "GND", "S1": "GND", "A5": "USB_CC1", "B5": "USB_CC2", "A6": "USB_DP", "B6": "USB_DP",
+                "B12": "GND", "SH": "GND", "A5": "USB_CC1", "B5": "USB_CC2", "A6": "USB_DP", "B6": "USB_DP",
                 "A7": "USB_DM", "B7": "USB_DM", "A8": None, "B8": None},
                {"MPN": "TYPE-C-31-M-12", "Place": "edge"}, txt=(271.78, 71.12, None)))
     for p, n in (("A4", "VBUS"), ("A9", "VBUS"), ("B4", "VBUS"), ("B9", "VBUS"), ("A5", "USB_CC1"),
@@ -593,7 +593,7 @@ def usb_debug(s):
         s.label(n, *s.pt("J8", p))
     for p in ("A8", "B8"):
         s.nc("J8", p)
-    for p in ("A1", "A12", "B1", "B12", "S1"):
+    for p in ("A1", "A12", "B1", "B12", "SH"):
         s.gnd("J8", p)
     s.add(R("R37", "5k1/1%", 297.18, 129.54, "USB_CC1", "GND", Note="UFP: Rd on CC1"))
     s.add(R("R38", "5k1/1%", 304.8, 129.54, "USB_CC2", "GND", Note="UFP: Rd on CC2"))
@@ -651,8 +651,8 @@ def usb_debug(s):
     s.label("USB_DET", *s.pt("R44", "1")); s.gnd("R44", "2")
     s.add(Part("JP1", "Jumper:Jumper_2_Open", "USB_PWR", 330.2, 180.34, 0,
                "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", {"1": "VBUS", "2": "VUSB_SW"},
-               {"MPN": "PZ254V-11-02P", "Note": "fit the jumper to run the box from USB (no bias-T needed)"},
-               txt=(330.2, 175.26, None)))
+               {"MPN": "PZ254V-11-02P", "Note": "fit the jumper to run the box from USB (no bias-T needed); header hand-soldered"},
+               txt=(330.2, 175.26, None), dnp=True))
     s.add(D("D6", "B5819W(SOD123)", 350.52, 180.34, "VUSB_SW", "VMAIN", fp="Diode_SMD:D_SOD-123",
             txt=(350.52, 175.26, None)))
     s.label("VBUS", *s.pt("JP1", "1"))
