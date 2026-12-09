@@ -241,12 +241,23 @@ def cleanup(b):
     pcbnew.SaveBoard(BOARD, b)
     vias = [t for t in b.GetTracks() if t.GetClass() == "PCB_VIA"]
     dup, seen = [], {}
-    for v in vias:
+    for v in sorted(vias, key=lambda v: not v.IsLocked()):          # the locked (drawn) copy stays
         k = (v.GetNetCode(), round(T(v.GetPosition())[0], 3), round(T(v.GetPosition())[1], 3))
         if k in seen:
             dup.append(v.m_Uuid.AsString())
         else:
             seen[k] = v
+    # the SES import brings the protected (drawn) wiring back as new copies: identical segments collapse to one
+    segs = [t for t in b.GetTracks() if t.GetClass() != "PCB_VIA"]
+    seen = {}
+    for t in sorted(segs, key=lambda t: not t.IsLocked()):
+        a, c = T(t.GetStart()), T(t.GetEnd())
+        e = tuple(sorted(((round(a[0], 3), round(a[1], 3)), (round(c[0], 3), round(c[1], 3)))))
+        k = (t.GetNetCode(), t.GetLayer(), round(pcbnew.ToMM(t.GetWidth()), 3), e)
+        if k in seen:
+            dup.append(t.m_Uuid.AsString())
+        else:
+            seen[k] = t
     merged = _delete_uuids(BOARD, dup)
     removed, keep = 0, set()
 
@@ -288,7 +299,7 @@ def cleanup(b):
             print(f"cleanup: kept dangling copper on {sorted(opened)} (removing it opened the net)", flush=True)
             continue
         removed += n
-    print(f"cleanup: {merged} duplicate vias, {removed} dangling items removed", flush=True)
+    print(f"cleanup: {merged} duplicate vias/segments, {removed} dangling items removed", flush=True)
     return pcbnew.LoadBoard(BOARD)
 
 

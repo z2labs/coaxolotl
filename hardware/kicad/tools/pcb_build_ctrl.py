@@ -511,8 +511,7 @@ for row in (0, 1):
             add_track(padpos[(a, "2")], padpos[(b_, "2")], 0.4, "VLED")
 if RF_PT:
     # the passthrough line, drawn and locked: J3.1 (end inside the pad, short of the notch keep-out) -> the L5/C47
-    # tap -> 45 deg corner -> up into C51.2, 1.4 mm; the taps 0.8 mm; C51.1 -> J7.1 1.2 mm (inside the U.FL, 0.35 mm
-    # to its GND lands)
+    # tap -> 45 deg corner -> up into C51.2, 1.4 mm; the taps 0.8 mm; C51.1 -> J7.1 1.2 mm (0.35 mm to the U.FL GND lands)
     nc = fps["J3"].FindPadByNumber("1").GetNetname()
     nu = fps["J7"].FindPadByNumber("1").GetNetname()
     j31, c2, c1, u1 = padpos[("J3", "1")], padpos[("C51", "2")], padpos[("C51", "1")], padpos[("J7", "1")]
@@ -523,7 +522,11 @@ if RF_PT:
     for ref in ("L5", "C47"):
         p = padpos[(ref, "2")]
         add_track(p, (p[0], YJ), 0.8, nc)
-    add_track(u1, c1, 1.2, nu)
+    # end 0.3 mm short of the J7.1 centre (still on the pad): the U.FL footprint keeps tracks out of its body
+    # (rule area and mask opening from 0.99 mm off its centre)
+    ux = u1[0] + 0.3 * (c1[0] - u1[0]) / max(1e-6, math.dist(u1, c1))
+    uy = u1[1] + 0.3 * (c1[1] - u1[1]) / max(1e-6, math.dist(u1, c1))
+    add_track((ux, uy), c1, 1.2, nu)
     print("RF passthrough J3 -> C51 -> J7 drawn")
 
 if KELVIN_LNA:
@@ -810,6 +813,20 @@ ol = ko.Outline(); ol.NewOutline()
 for (x, y) in ((W - 2.8 - 0.35, YJ - NOTCH - 0.35), (W, YJ - NOTCH - 0.35), (W, YJ + NOTCH + 0.35), (W - 2.8 - 0.35, YJ + NOTCH + 0.35)):
     ol.Append(mm(OX + x), mm(OY + y))
 board.Add(ko)
+
+# RF passthrough: B.Cu under the line stays solid GND for every tool (track_tidy and the repair passes honour
+# rule areas; the router also gets the DSN bands from route.py)
+if RF_PT:
+    j31, c2, u1 = padpos[("J3", "1")], padpos[("C51", "2")], padpos[("J7", "1")]
+    for (x0, y0, x1, y1) in ((c2[0] - 1.0, YJ - 1.0, j31[0] - 0.6, YJ + 1.0), (u1[0] - 1.0, u1[1], u1[0] + 1.0, YJ + 1.0)):
+        ko = pcbnew.ZONE(board); ko.SetIsRuleArea(True)
+        ko.SetDoNotAllowVias(True); ko.SetDoNotAllowTracks(True); ko.SetDoNotAllowPads(False)
+        ko.SetDoNotAllowZoneFills(False); ko.SetDoNotAllowFootprints(False)
+        ls_ = pcbnew.LSET(); ls_.AddLayer(pcbnew.B_Cu); ko.SetLayerSet(ls_); ko.SetZoneName("RF_UNDER_KEEPOUT")
+        ol = ko.Outline(); ol.NewOutline()
+        for (x, y) in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+            ol.Append(mm(OX + x), mm(OY + y))
+        board.Add(ko)
 
 # no via may land on a lamp name (silk_dfm would push the text off its grid)
 for (x0, y0, x1, y1) in LABEL_BOXES:
