@@ -29,6 +29,18 @@ GAP = 0.5
 DOWN, UP, LEFT, RIGHT = (0, 1), (0, -1), (-1, 0), (1, 0)
 
 
+
+SLOT_MIN = 0.65   # mm: JLC minimum plated slot width (JLC DFM / twin layer 5); the HRO USB-C shell slots are 0.60
+
+
+def usb_slots(fp):
+    """widen the USB-C shell slots to the JLC minimum width; the legs only get 0.05 mm more clearance"""
+    for pad in fp.Pads():
+        d = pad.GetDrillSize()
+        if pad.GetNumber() == "SH" and pad.GetDrillShape() == pcbnew.PAD_DRILL_SHAPE_OBLONG and min(d.x, d.y) < pcbnew.FromMM(SLOT_MIN):
+            w = pcbnew.FromMM(SLOT_MIN)
+            pad.SetDrillSize(pcbnew.VECTOR2I(w, d.y) if d.x < d.y else pcbnew.VECTOR2I(d.x, w))
+
 def mm(v):
     return pcbnew.FromMM(v)
 
@@ -159,6 +171,8 @@ for ref, c in sorted(comps.items()):
         except Exception:
             f = pcbnew.PCB_FIELD(fp, fp.GetFieldCount(), fname); f.SetText(fval); fp.AddField(f)
         f.SetVisible(False); f.SetLayer(pcbnew.F_Fab)
+    if ref == "J8":
+        usb_slots(fp)
     for pad in fp.Pads():
         n = pinnet.get((ref, pad.GetNumber()))
         if n:
