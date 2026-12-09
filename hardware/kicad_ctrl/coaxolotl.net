@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\RF\\Documents\\GitHub\\_claude_tmp\\coax\\ctrl_wt\\hardware\\kicad_ctrl\\coaxolotl.kicad_sch")
-		(date "2026-11-07T10:11:04")
+		(date "2026-12-09T12:21:05")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
@@ -55,7 +55,7 @@
 		(sheet
 			(number "2")
 			(name "/Power/")
-			(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+			(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			(title_block
 				(title "Power")
 				(company "z2labs")
@@ -103,7 +103,7 @@
 		(sheet
 			(number "3")
 			(name "/MCU/")
-			(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+			(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			(title_block
 				(title "MCU")
 				(company "z2labs")
@@ -151,7 +151,7 @@
 		(sheet
 			(number "4")
 			(name "/Coax + RF control/")
-			(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+			(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			(title_block
 				(title "Coax + RF control")
 				(company "z2labs")
@@ -199,7 +199,7 @@
 		(sheet
 			(number "5")
 			(name "/Panel/")
-			(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+			(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			(title_block
 				(title "Panel")
 				(company "z2labs")
@@ -289,9 +289,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "21b82555-8767-4b86-a653-5211e90f5a9f")
+			(tstamps "9937587b-d203-40d9-ba20-c2141a56a3ed")
 			(units
 				(unit
 					(name "A")
@@ -355,9 +355,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "dc844926-a0fa-4b6d-a9a2-9ef1eb6ef405")
+			(tstamps "73845b6b-df6c-44e9-a540-ac13bf187227")
 			(units
 				(unit
 					(name "A")
@@ -421,9 +421,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "a415f1ff-3d14-4ad0-8402-448988cacd43")
+			(tstamps "69ca7130-4a25-4026-af12-bf1165ba3284")
 			(units
 				(unit
 					(name "A")
@@ -487,9 +487,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "c82b8c38-b64f-430c-bd32-2959c29f5aa1")
+			(tstamps "1ce336dc-4f35-4972-a948-2c0e7056355e")
 			(units
 				(unit
 					(name "A")
@@ -553,9 +553,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "96b24604-f45c-4ce9-b27e-9c3fcbbdaef1")
+			(tstamps "7b4f3e34-13e9-453b-b78b-53d73b5a2732")
 			(units
 				(unit
 					(name "A")
@@ -613,9 +613,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "787247f1-80fc-443a-a67f-9c180fbcf7db")
+			(tstamps "457af9dc-35fb-43f5-9320-ebbd0ae80daf")
 			(units
 				(unit
 					(name "A")
@@ -679,9 +679,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "5a5fb3af-1283-4f97-999a-8a8eb4e5a760")
+			(tstamps "1fb2d8a0-2b40-42d4-a6ab-ee284ceea158")
 			(units
 				(unit
 					(name "A")
@@ -754,9 +754,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "4126c010-e777-4b7e-8cfa-f084a7373366")
+			(tstamps "938c6027-7496-496a-a7fe-4c710934aaff")
 			(units
 				(unit
 					(name "A")
@@ -820,9 +820,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "3dae0984-4151-4f02-af05-b56851fa6158")
+			(tstamps "fe76599b-0f4b-4a0d-b55b-274b52127df4")
 			(units
 				(unit
 					(name "A")
@@ -886,9 +886,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "dc2f0c77-6561-4d5b-b7b8-e7604cf3f0f8")
+			(tstamps "8fe35d2a-e9f2-4670-aa8b-e644d8fcbb9f")
 			(units
 				(unit
 					(name "A")
@@ -952,9 +952,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "9bbe449f-5865-4cf8-96ad-3d99da7a4b06")
+			(tstamps "4d5ff0e0-5a37-4fdb-aaf0-70ca698c3117")
 			(units
 				(unit
 					(name "A")
@@ -1018,9 +1018,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "a2d80fad-672a-4ba4-9da6-68ade558fd99")
+			(tstamps "3d645547-b884-4719-b92c-bc527246c397")
 			(units
 				(unit
 					(name "A")
@@ -1078,9 +1078,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "51f0a06c-827d-4577-978d-66cc5d39f90c")
+			(tstamps "942ed386-49b0-4685-a35e-e3c5c40e1e3c")
 			(units
 				(unit
 					(name "A")
@@ -1138,9 +1138,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "b5eada86-99c8-4109-961c-fe9b2fc9935b")
+			(tstamps "e62a0d3b-cf79-43d0-b86d-e513aa3d4902")
 			(units
 				(unit
 					(name "A")
@@ -1198,9 +1198,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "286ba35c-55ba-405e-90ab-c5507128b0ec")
+			(tstamps "551cf31f-58d2-4ecf-998b-d5f8b40c6cdf")
 			(units
 				(unit
 					(name "A")
@@ -1264,9 +1264,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "98906ec9-90b6-40e0-a25a-0d0660d8dc90")
+			(tstamps "a708b14c-25aa-4687-b69c-ae8a8f86b348")
 			(units
 				(unit
 					(name "A")
@@ -1330,9 +1330,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "098407d5-ef2a-4aa9-ba71-d071044da349")
+			(tstamps "f2204fe8-bd17-4f27-84d4-6884b36e487b")
 			(units
 				(unit
 					(name "A")
@@ -1390,9 +1390,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "4f2d12c3-8e48-4f3d-89a4-1c19952b5f37")
+			(tstamps "67815a05-b73a-49a1-aadd-858146143a7f")
 			(units
 				(unit
 					(name "A")
@@ -1450,9 +1450,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "924479f9-f64e-4624-9ac2-5eba146cb527")
+			(tstamps "e513c872-842a-4a9d-ac4d-9a16e84fc058")
 			(units
 				(unit
 					(name "A")
@@ -1510,9 +1510,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "4c0758e6-2769-47c9-87d9-9b00eaa080ea")
+			(tstamps "a03fde17-0926-4fc1-93c6-532782afd556")
 			(units
 				(unit
 					(name "A")
@@ -1582,9 +1582,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "301bc041-9287-4cb9-b9b5-d2f5c28313d8")
+			(tstamps "c933ae5d-50ea-46f4-a39c-8a4b245b8646")
 			(units
 				(unit
 					(name "A")
@@ -1648,9 +1648,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "3a8a145e-5f05-41c1-a0d3-53c7bbcfeac9")
+			(tstamps "49013b87-2175-4f8e-8435-b727d0e53f3b")
 			(units
 				(unit
 					(name "A")
@@ -1708,9 +1708,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "a317409b-e98a-4d70-955d-8118b4038449")
+			(tstamps "d707e6a0-283f-44ff-b365-a785fdf33c79")
 			(units
 				(unit
 					(name "A")
@@ -1768,9 +1768,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "01d616a0-08cd-4289-afed-d8f18b506668")
+			(tstamps "6a6710e5-9fad-45c7-997c-9a3c6a030f4f")
 			(units
 				(unit
 					(name "A")
@@ -1828,9 +1828,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "8f4e1d90-f6ae-4b43-b153-f11c4fcc6990")
+			(tstamps "24cbc659-3dbb-49db-a1d0-eaad25704251")
 			(units
 				(unit
 					(name "A")
@@ -1888,9 +1888,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "8019b007-6780-4a5b-a275-9ed6256ed5ca")
+			(tstamps "6dd07d5b-4c9b-42d8-b180-2deb21f70ea7")
 			(units
 				(unit
 					(name "A")
@@ -1954,9 +1954,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "a5ecf319-43b8-47d1-b0b0-89f50ab2e626")
+			(tstamps "4df79be5-4ae2-4cb2-809e-929b08a7744f")
 			(units
 				(unit
 					(name "A")
@@ -2006,9 +2006,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "c17d78ce-ac22-48db-ab22-5866b961cf1c")
+			(tstamps "2294705c-b29e-47e6-94f5-a7dc98a52055")
 			(units
 				(unit
 					(name "A")
@@ -2070,9 +2070,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "38cb445d-92d6-4c17-b6c7-929d05cae795")
+			(tstamps "c02d85c2-06c6-4450-b5bd-43cd8dc6c279")
 			(units
 				(unit
 					(name "A")
@@ -2134,9 +2134,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "d917ffb9-e57c-44d7-beb5-4a21ded97f39")
+			(tstamps "35d6bfbe-2198-4772-ad38-29f67087d5a2")
 			(units
 				(unit
 					(name "A")
@@ -2203,9 +2203,9 @@
 			)
 			(sheetpath
 				(names "/Power/")
-				(tstamps "/31aacd12-8381-4349-946c-8a28e71f6311/")
+				(tstamps "/aadd2791-e7fb-47aa-91b7-bf10da1c41b2/")
 			)
-			(tstamps "1725bdfd-4734-4a04-b6a2-0807e0048cdd")
+			(tstamps "9ea0a317-77f9-45a6-9d05-7f8e6b97bbb2")
 			(units
 				(unit
 					(name "A")
@@ -2272,9 +2272,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "716a22d2-6149-43c8-bed6-eef1bdc9623e")
+			(tstamps "97c9faef-c976-4929-81d5-c6e26315ae0f")
 			(units
 				(unit
 					(name "A")
@@ -2338,9 +2338,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "96326c1a-7ded-4a7c-8f72-a13a9762f28d")
+			(tstamps "b014b460-a62c-4b35-9171-bd00e6a37ce4")
 			(units
 				(unit
 					(name "A")
@@ -2404,9 +2404,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "e0c08fd0-8e1d-4d8d-a6bc-f6d78c67f753")
+			(tstamps "044bb704-7e4f-48c9-a679-819c7cf2990c")
 			(units
 				(unit
 					(name "A")
@@ -2470,9 +2470,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "da847b0d-5ba2-4d0b-8913-e5c391d616bc")
+			(tstamps "f3158bd0-2851-45ed-a964-0fefd060621e")
 			(units
 				(unit
 					(name "A")
@@ -2536,9 +2536,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "1ce02444-275e-4018-9a16-99547a66d227")
+			(tstamps "1c3e3f34-82cc-44aa-a2e3-efffe8f6a59e")
 			(units
 				(unit
 					(name "A")
@@ -2602,9 +2602,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "0af36798-3962-40f0-82ee-cef7878749f8")
+			(tstamps "5ddc6262-a8fd-4a45-8c04-bbb2fd22eafb")
 			(units
 				(unit
 					(name "A")
@@ -2674,9 +2674,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "40b7fa94-baec-4810-acac-f533d99ac33d")
+			(tstamps "a482d148-a476-47b8-bf41-aa428a08fec9")
 			(units
 				(unit
 					(name "A")
@@ -2743,9 +2743,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "a48cc8b8-a42f-4d21-a4bf-fe8ce502842c")
+			(tstamps "69eddda1-1856-4b22-868b-4a5a735f2638")
 			(units
 				(unit
 					(name "A")
@@ -2815,9 +2815,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "77ef5b6b-2c46-4d91-b92f-ed4b8460388b")
+			(tstamps "6a7b641f-c4a1-4194-bb9a-077a53f63329")
 			(units
 				(unit
 					(name "A")
@@ -2881,9 +2881,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "d52bbf14-a34c-4d2b-8a47-f9e1dee8034e")
+			(tstamps "a5d56380-8b23-46af-bf6a-953c70b8b55d")
 			(units
 				(unit
 					(name "A")
@@ -2947,9 +2947,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "496d4ae5-2c89-4fcd-94fd-172949fc4d4c")
+			(tstamps "9a3ae8c6-11cd-49cf-9a58-4b9611b82575")
 			(units
 				(unit
 					(name "A")
@@ -3019,9 +3019,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "3018919b-8c2b-4ce4-9ad2-07956571453f")
+			(tstamps "84ae0cd4-d2ad-4839-89bd-5b72b09df886")
 			(units
 				(unit
 					(name "A")
@@ -3085,9 +3085,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "d0b783cb-b2a2-4738-8bc1-416b01b8e720")
+			(tstamps "72f8dae0-d75e-4f9d-bc1c-a681dfc63dc5")
 			(units
 				(unit
 					(name "A")
@@ -3148,9 +3148,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "f2811437-3d45-4b4e-aefc-bb53ccfb03d9")
+			(tstamps "569046b1-45d7-4e5e-855a-d1cbd2bc0f6a")
 			(units
 				(unit
 					(name "A")
@@ -3208,9 +3208,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "8cedc6b3-b8b4-4864-a68e-538da2a0bcf5")
+			(tstamps "545253b3-035f-4598-b5a4-603a98e5cdf4")
 			(units
 				(unit
 					(name "A")
@@ -3268,9 +3268,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "a59e7645-0187-4423-9ace-059714f3bea2")
+			(tstamps "cfcc916b-35c2-4976-8aaa-c2c3f0679b2a")
 			(units
 				(unit
 					(name "A")
@@ -3317,9 +3317,9 @@
 			)
 			(sheetpath
 				(names "/MCU/")
-				(tstamps "/91f50f21-c74e-4c75-8f69-8cb2a133dbe7/")
+				(tstamps "/548f9916-9f01-45de-a001-9bb912c9e6e2/")
 			)
-			(tstamps "bcea8c3a-97ca-4493-8a87-11ed6127f8d9")
+			(tstamps "68a6e898-316e-4097-8603-30eb7e3acd1b")
 			(units
 				(unit
 					(name "A")
@@ -3482,9 +3482,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "9c7f5430-a44c-48ac-86c7-088ab8bbb125")
+			(tstamps "691cc973-ef82-43b6-86b9-181669982b96")
 			(units
 				(unit
 					(name "A")
@@ -3548,9 +3548,81 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "336a9991-0bb0-4075-80b4-db3abd89f349")
+			(tstamps "56cdbcc8-afcb-4412-87e2-d47d0dc9e3c8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C51")
+			(value "100nF/16V/10%")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Place") "J3.1")
+				(field
+					(name "Note") "DC block of the RF passthrough")
+				(field
+					(name "Zone") "POWER")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Place")
+				(value "J3.1")
+			)
+			(property
+				(name "Note")
+				(value "DC block of the RF passthrough")
+			)
+			(property
+				(name "Zone")
+				(value "POWER")
+			)
+			(property
+				(name "Sheetname")
+				(value "Coax + RF control")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ctrl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Coax + RF control/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
+			)
+			(tstamps "a1b29aba-bbf6-42fa-903e-a8980cfcfb88")
 			(units
 				(unit
 					(name "A")
@@ -3614,9 +3686,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "48f1cd53-84e4-4def-8af0-fcebefcfce98")
+			(tstamps "d71b65e8-c5f4-4ea1-ba3d-0d9d4704efff")
 			(units
 				(unit
 					(name "A")
@@ -3683,9 +3755,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "1aaf4647-8cc8-4fc7-80f3-aae13c3ef03c")
+			(tstamps "4b8ce47b-b8ce-416b-b0eb-1ef5bfe2f62b")
 			(units
 				(unit
 					(name "A")
@@ -3719,6 +3791,78 @@
 						)
 						(pin
 							(num "10")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J7")
+			(value "U.FL(RF_EXT)")
+			(footprint "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical")
+			(fields
+				(field
+					(name "MPN") "U.FL-R-SMT-1(10)")
+				(field
+					(name "Place") "J3.1")
+				(field
+					(name "Zone") "POWER")
+				(field
+					(name "Footprint") "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "Conn_Coaxial")
+				(description "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)")
+			)
+			(property
+				(name "MPN")
+				(value "U.FL-R-SMT-1(10)")
+			)
+			(property
+				(name "Place")
+				(value "J3.1")
+			)
+			(property
+				(name "Zone")
+				(value "POWER")
+			)
+			(property
+				(name "Sheetname")
+				(value "Coax + RF control")
+			)
+			(property
+				(name "Sheetfile")
+				(value "ctrl.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*")
+			)
+			(sheetpath
+				(names "/Coax + RF control/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
+			)
+			(tstamps "4bdc8498-fc86-4869-9e09-029d6dfe6114")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
 						)
 					)
 				)
@@ -3773,9 +3917,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "145869ee-ac01-42cd-b0a5-3ce2969ad374")
+			(tstamps "07184db4-c934-4a8f-9347-e6bae41bfc70")
 			(units
 				(unit
 					(name "A")
@@ -3839,9 +3983,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "ac92c83e-e0f3-4708-b3f3-7b98b32e39d1")
+			(tstamps "73fa7097-2928-4886-b560-53d5807313d8")
 			(units
 				(unit
 					(name "A")
@@ -3905,9 +4049,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "2864078a-b5f3-470e-83c1-8de128d5e695")
+			(tstamps "b7af6a21-47de-48b6-8c87-a0cd0272c39c")
 			(units
 				(unit
 					(name "A")
@@ -3971,9 +4115,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "be6f4337-cf6e-4bd2-aa4d-418f2bfe874c")
+			(tstamps "42d1b967-d5db-4ec3-a517-41f59f997255")
 			(units
 				(unit
 					(name "A")
@@ -4037,9 +4181,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "63ad8984-52b0-4aa4-af2f-ee2fba9db9ec")
+			(tstamps "5d14afd6-8add-4683-b4c0-0333733ff729")
 			(units
 				(unit
 					(name "A")
@@ -4103,9 +4247,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "1cb4f487-cf1c-4281-8fff-6b45b957be10")
+			(tstamps "617b14cb-c336-4c1c-bbab-c9d7da61eda0")
 			(units
 				(unit
 					(name "A")
@@ -4169,9 +4313,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "94d7f2de-c5a0-4ba2-8c7f-1aa0b762eb6b")
+			(tstamps "58f1f36d-4fb5-4afe-aa5a-f37ab952c1b3")
 			(units
 				(unit
 					(name "A")
@@ -4235,9 +4379,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "45b0d692-3429-41cb-a655-61adbb8deb77")
+			(tstamps "175bd794-49ef-4d5f-80e2-6d020d61f161")
 			(units
 				(unit
 					(name "A")
@@ -4301,9 +4445,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "bb6389e8-77af-493b-811e-3bb2c949e195")
+			(tstamps "4c2b3741-b88c-4731-9c88-f6d4acea5cc4")
 			(units
 				(unit
 					(name "A")
@@ -4367,9 +4511,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "e7054dbb-f5e0-48ed-8644-9360d34828e8")
+			(tstamps "2075ea99-23fc-4b26-8007-5f4adb8e6671")
 			(units
 				(unit
 					(name "A")
@@ -4439,9 +4583,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "2048401f-92a9-42fa-aa3a-456741d2a41f")
+			(tstamps "ac48315c-0b70-4a94-a107-bd1e481145d9")
 			(units
 				(unit
 					(name "A")
@@ -4505,9 +4649,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "3a939ebf-fe6a-4c2e-b65d-8db26ca433ce")
+			(tstamps "a10c8be7-8656-4ffe-94e9-d69901158417")
 			(units
 				(unit
 					(name "A")
@@ -4577,9 +4721,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "846c23b7-bfdc-4614-a743-ea05c43a4415")
+			(tstamps "ea5c198d-9777-496f-a5fb-3132dabe46a5")
 			(units
 				(unit
 					(name "A")
@@ -4643,9 +4787,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "a322d58c-b0aa-474c-9a7f-5feff8657cc9")
+			(tstamps "fae5ab6a-968d-48a9-a30f-e59d5d7d190d")
 			(units
 				(unit
 					(name "A")
@@ -4695,9 +4839,9 @@
 			)
 			(sheetpath
 				(names "/Coax + RF control/")
-				(tstamps "/c11a3a3d-df4a-481f-a750-95424888e020/")
+				(tstamps "/0ec6b492-238d-45d5-9fc4-ad4d97c882cd/")
 			)
-			(tstamps "f6ed621a-2d9d-4a1e-916e-d9fd0675e926")
+			(tstamps "4c59ea54-d30f-4fcb-b8df-a39830b7f23f")
 			(units
 				(unit
 					(name "A")
@@ -4770,9 +4914,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "176f8c83-53f2-4b7e-b7a8-07415d54fe0a")
+			(tstamps "86f34ad1-76bb-410b-9205-d780b2ae9e18")
 			(units
 				(unit
 					(name "A")
@@ -4836,9 +4980,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "d61f9ead-f667-4e3c-ad9f-d8b679a9ab4b")
+			(tstamps "8ac26c90-ba8a-4634-acae-256d3ccdeebb")
 			(units
 				(unit
 					(name "A")
@@ -4902,9 +5046,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "256858b9-c5c2-4e43-a3e4-fbb6af002d98")
+			(tstamps "27668e43-3df0-4233-84b5-6e28639af847")
 			(units
 				(unit
 					(name "A")
@@ -4968,9 +5112,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "d8584dd4-c35e-4b2b-a47b-2d09f7231740")
+			(tstamps "44189481-3a81-4ce2-a15c-2fc88abb7897")
 			(units
 				(unit
 					(name "A")
@@ -5034,9 +5178,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "38c10f84-edce-43ad-ba9e-d50dc37680e4")
+			(tstamps "bf8b144c-fb01-426f-8921-df7abfae655d")
 			(units
 				(unit
 					(name "A")
@@ -5100,9 +5244,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "7b73ce7b-2d14-4351-85f4-b91434193184")
+			(tstamps "7a1b5f0f-a02a-4d4c-bacf-e050d5eb82cb")
 			(units
 				(unit
 					(name "A")
@@ -5160,9 +5304,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "9268fab6-bba7-4313-9932-b6f068b9fb42")
+			(tstamps "98c76600-cfad-44ad-9ccc-fce3c648f8e3")
 			(units
 				(unit
 					(name "A")
@@ -5220,9 +5364,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "f000cd5e-6cb6-449b-9eb3-f3a1c49a30ab")
+			(tstamps "7a8203d2-c35d-4219-93f9-d9937e4a0a1e")
 			(units
 				(unit
 					(name "A")
@@ -5280,9 +5424,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "874f9d1c-660e-4073-b483-762d777c8081")
+			(tstamps "c9bf2ccf-313b-4eb5-8b09-90d75ae2661b")
 			(units
 				(unit
 					(name "A")
@@ -5340,9 +5484,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "8fccd5f9-c0fb-4cd3-a503-5555606843fc")
+			(tstamps "0d2fae0f-27af-4cc3-84bf-8f4d6b6a7857")
 			(units
 				(unit
 					(name "A")
@@ -5400,9 +5544,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "4c5c5246-180d-4995-8ebc-90d76eb65d42")
+			(tstamps "102896d0-c4a3-49c8-ac1e-4f82d8345888")
 			(units
 				(unit
 					(name "A")
@@ -5460,9 +5604,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "5cbda18b-50a5-4374-abc4-60c303e83561")
+			(tstamps "9500ff18-ba21-413e-9687-a6ce2672c07d")
 			(units
 				(unit
 					(name "A")
@@ -5520,9 +5664,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "aa6ad9a5-f2c1-4d66-b20f-5d744a3c538a")
+			(tstamps "aa608268-e885-4f9c-a311-082014f3ab63")
 			(units
 				(unit
 					(name "A")
@@ -5580,9 +5724,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "32a4404a-7ff9-4655-9a37-ff5e3f1837ad")
+			(tstamps "ff745dc3-2a47-4123-920f-6de797913b47")
 			(units
 				(unit
 					(name "A")
@@ -5640,9 +5784,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "f958585b-57f7-426c-af9e-ff9d90c0b49f")
+			(tstamps "aa341104-13dd-4583-9c20-04991c02bbd8")
 			(units
 				(unit
 					(name "A")
@@ -5700,9 +5844,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "9ea9a895-443e-45b2-95f8-275580e33734")
+			(tstamps "1eea2ff0-69e5-476c-a4c1-c7251653ba00")
 			(units
 				(unit
 					(name "A")
@@ -5760,9 +5904,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "58db4df3-9c51-44b7-8995-3b3dce46dd4d")
+			(tstamps "b4788961-e650-442f-8796-77fa66de15fe")
 			(units
 				(unit
 					(name "A")
@@ -5820,9 +5964,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "a39f81a5-1393-4b66-ae5b-dfe787538b4a")
+			(tstamps "25066578-6348-496e-93f2-d5c1e72a63e7")
 			(units
 				(unit
 					(name "A")
@@ -5880,9 +6024,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "45c0eba0-4a65-42b6-b47d-29f87d54d867")
+			(tstamps "ac8c3a83-5feb-4440-9ce9-172531acd352")
 			(units
 				(unit
 					(name "A")
@@ -5940,9 +6084,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "81e8a25f-b726-4ca7-aa41-b69c9c73722f")
+			(tstamps "8e4e7e4b-e751-4f23-954b-6dd06dd082a9")
 			(units
 				(unit
 					(name "A")
@@ -6000,9 +6144,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "157528a1-a60b-4376-87be-ce46af34a46a")
+			(tstamps "15994bdd-ffe7-4204-b162-db72fb7526cb")
 			(units
 				(unit
 					(name "A")
@@ -6060,9 +6204,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "1beaeeab-0961-4790-870e-e4e685b15ea0")
+			(tstamps "7ffc165e-cdc3-480f-b778-a75185c19a86")
 			(units
 				(unit
 					(name "A")
@@ -6120,9 +6264,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "6de92f38-6c26-4250-b7b9-c801d9e118db")
+			(tstamps "a9adcb56-c7e0-41e7-bbd1-8644fa9c20bd")
 			(units
 				(unit
 					(name "A")
@@ -6180,9 +6324,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "29a1d709-4009-4721-96df-ed5b510f0ae9")
+			(tstamps "d483332d-a671-4a29-8123-844023536756")
 			(units
 				(unit
 					(name "A")
@@ -6240,9 +6384,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "8fe5c78f-2099-40d6-a6dd-d29f82372b4a")
+			(tstamps "6a51e22c-0244-47aa-97ba-312f88512d20")
 			(units
 				(unit
 					(name "A")
@@ -6300,9 +6444,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "6b328aca-5d2e-4c08-9fc8-9b659162f337")
+			(tstamps "9e295d7b-b6a9-4422-9fa4-6cb693b65b21")
 			(units
 				(unit
 					(name "A")
@@ -6360,9 +6504,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "ccd58943-c20d-4ade-810b-52b70df2cb57")
+			(tstamps "f25d8cdc-6b8f-4635-863d-e2018d31f480")
 			(units
 				(unit
 					(name "A")
@@ -6420,9 +6564,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "55972d21-c43e-4699-9790-feb91fd23ca6")
+			(tstamps "2fa36f79-3aab-4156-ad49-85639813eb20")
 			(units
 				(unit
 					(name "A")
@@ -6480,9 +6624,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "78a78f2b-2b83-4043-b9de-59511307c186")
+			(tstamps "bca7f650-8633-435e-bb36-070a9e2e2f7a")
 			(units
 				(unit
 					(name "A")
@@ -6540,9 +6684,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "a576f9ca-0408-46b3-82e1-375b14331d8e")
+			(tstamps "6261baa6-0bbc-4a8a-a58e-8b39a34d322d")
 			(units
 				(unit
 					(name "A")
@@ -6600,9 +6744,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "f2f09b23-cf6a-4e14-88e7-1316d06febb9")
+			(tstamps "d2c62e0b-8f06-4b65-9cd2-e364c67bb37a")
 			(units
 				(unit
 					(name "A")
@@ -6660,9 +6804,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "7627d314-10f3-473e-8531-aae6c74ce85a")
+			(tstamps "8192993c-9152-4920-b259-cae21fdfce4b")
 			(units
 				(unit
 					(name "A")
@@ -6720,9 +6864,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "50e3c6e8-5638-4feb-ab56-d0361882e179")
+			(tstamps "cdad4aa2-0b49-4bef-ac36-f93fb9cda46d")
 			(units
 				(unit
 					(name "A")
@@ -6780,9 +6924,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "0635b4d3-edec-4fd5-a8f8-7bed9fec3eb4")
+			(tstamps "990dca31-1871-49c8-a0f6-459d39cf0996")
 			(units
 				(unit
 					(name "A")
@@ -6840,9 +6984,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "3c239504-a9db-4fc4-9d3c-fa488b0c7a3f")
+			(tstamps "de8844fa-e5ca-45cb-af62-ad649425185b")
 			(units
 				(unit
 					(name "A")
@@ -6900,9 +7044,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "ef15ca4b-bd48-4202-9cf6-4efba1a48d5e")
+			(tstamps "bd13b924-0a92-4016-a2f7-02c37f52becf")
 			(units
 				(unit
 					(name "A")
@@ -6960,9 +7104,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "b8ce8af3-0637-447e-bffd-3652613dc8e4")
+			(tstamps "e07650e4-d15b-4be0-adc4-6d0ce7d1165d")
 			(units
 				(unit
 					(name "A")
@@ -7020,9 +7164,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "ba102a97-b4ac-4ac1-bd1e-aba80bfa1499")
+			(tstamps "68fae19c-f80f-4636-b139-94dcff730f02")
 			(units
 				(unit
 					(name "A")
@@ -7080,9 +7224,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "bd608afa-94c7-4f72-b4e8-0bfacaedcb7f")
+			(tstamps "6d52c73e-759a-49dc-80b7-50b487012251")
 			(units
 				(unit
 					(name "A")
@@ -7140,9 +7284,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "b7b23699-9291-4832-b3b1-309d8266dadd")
+			(tstamps "f0644441-0314-4212-a719-2e4bed9f03ba")
 			(units
 				(unit
 					(name "A")
@@ -7200,9 +7344,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "8062bda6-c7ec-4322-af4d-a75e1ac424a2")
+			(tstamps "7b8da7d5-8ab1-41f0-8ccc-8273122aaf9e")
 			(units
 				(unit
 					(name "A")
@@ -7260,9 +7404,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "22ed6874-4c6a-423d-a7ab-5eabccdebc20")
+			(tstamps "59ef5944-0cd1-4e21-810e-ac3e2189a996")
 			(units
 				(unit
 					(name "A")
@@ -7320,9 +7464,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "33391e2f-cae1-4e5c-a4be-b3dac95b8a90")
+			(tstamps "6d1c8fc2-4fb8-4c4e-8696-4b95c4c55f99")
 			(units
 				(unit
 					(name "A")
@@ -7380,9 +7524,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "d43a0d65-4b96-4c97-90fe-dda4aa44a622")
+			(tstamps "9786a741-4116-4bc4-bf32-e64f249b7118")
 			(units
 				(unit
 					(name "A")
@@ -7440,9 +7584,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "501bb9f3-46a6-4c4f-954d-ebb2085a15f6")
+			(tstamps "d54c4f4e-965a-435b-92ba-be92ba68baf4")
 			(units
 				(unit
 					(name "A")
@@ -7500,9 +7644,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "30cf37bb-8e50-464f-a5cf-2a9181bd1327")
+			(tstamps "758b4d14-111d-4fd8-8f02-d6c53be08e4c")
 			(units
 				(unit
 					(name "A")
@@ -7560,9 +7704,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "e6e6ae84-1857-4483-a8ef-a4c2ab82bb97")
+			(tstamps "aa860618-ea1f-49c0-a7ec-7fd22d004293")
 			(units
 				(unit
 					(name "A")
@@ -7620,9 +7764,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "9292fb8d-a9ce-45a8-95cf-10fb76383ab7")
+			(tstamps "8dac9c9a-b781-4e4b-b7b4-f801e59c1ed8")
 			(units
 				(unit
 					(name "A")
@@ -7680,9 +7824,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "d8fac42d-4306-4f2f-81d2-b52240461317")
+			(tstamps "9f5ed95e-1b5f-4d1d-af62-d763459f54e8")
 			(units
 				(unit
 					(name "A")
@@ -7740,9 +7884,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "d7012a2b-ad94-4816-bda2-1da3a8e179a4")
+			(tstamps "c3021afb-2b63-475d-9086-4366ad4479dc")
 			(units
 				(unit
 					(name "A")
@@ -7800,9 +7944,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "59f62e48-0ac4-4e0d-9e41-7f43300e37e8")
+			(tstamps "f829a305-546e-4d77-b410-622bf6edc4b4")
 			(units
 				(unit
 					(name "A")
@@ -7860,9 +8004,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "6a08571e-b4e1-4767-ba5d-a684b5481fac")
+			(tstamps "dc2a7a79-3587-431d-a8a0-3d4888b3c860")
 			(units
 				(unit
 					(name "A")
@@ -7920,9 +8064,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "eff93247-6a51-4bab-9186-778c7e718127")
+			(tstamps "c75990bb-c04d-4fb7-9e00-f0c7c0cebece")
 			(units
 				(unit
 					(name "A")
@@ -7980,9 +8124,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "026438ce-0401-46c1-acdc-ad35f4c11216")
+			(tstamps "55a0d174-f807-47fb-989e-ea1f31533606")
 			(units
 				(unit
 					(name "A")
@@ -8049,9 +8193,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "72f85978-c6e9-4a7f-bf69-5ccac4ec3328")
+			(tstamps "0f61edf7-a373-47c8-842e-faee5b97b400")
 			(units
 				(unit
 					(name "A")
@@ -8133,9 +8277,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "dd7b7c45-0231-4201-954f-6c1ec9a6cdcd")
+			(tstamps "4d243652-ea74-447d-9674-76165ccee7ce")
 			(units
 				(unit
 					(name "A")
@@ -8214,9 +8358,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "685e7797-7c56-4061-9397-f617e5bdfb25")
+			(tstamps "f65e4fe1-7b0f-4905-958c-9134ee64d118")
 			(units
 				(unit
 					(name "A")
@@ -8280,9 +8424,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "e76bfaa6-392f-4e81-b071-c8cec80b1588")
+			(tstamps "87141f27-23ba-4267-8d24-d561e97c6e43")
 			(units
 				(unit
 					(name "A")
@@ -8364,9 +8508,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "66f14707-6f1e-4502-95f7-d71ceaaf0ef7")
+			(tstamps "c73a4e2d-d50c-48ba-b54c-62bbf463bce0")
 			(units
 				(unit
 					(name "A")
@@ -8448,9 +8592,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "5a7f121b-f825-4e8d-a0ee-c687c6d0c194")
+			(tstamps "6a66763e-52c7-4171-a99d-1bace445108a")
 			(units
 				(unit
 					(name "A")
@@ -8532,9 +8676,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "e11a0868-4876-4e13-954a-df777ef3cb32")
+			(tstamps "ab459a5c-fc97-4dd7-83e4-daca8c01962e")
 			(units
 				(unit
 					(name "A")
@@ -8616,9 +8760,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "375988e3-75f4-49db-a137-a67eaf864b44")
+			(tstamps "ec12e64d-e36e-4181-8b6e-d1d7645c24fe")
 			(units
 				(unit
 					(name "A")
@@ -8700,9 +8844,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "0c93f0b0-6100-4682-a4c3-a6f14f60f8ac")
+			(tstamps "24054d1b-ff45-4353-aa6e-4bed246c3873")
 			(units
 				(unit
 					(name "A")
@@ -8784,9 +8928,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "b00fdb51-1fba-4821-b10a-b2248b5fe3c7")
+			(tstamps "329945f1-876b-4363-ad91-a5af5b4df352")
 			(units
 				(unit
 					(name "A")
@@ -8868,9 +9012,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "8ec06d44-536d-4f15-9744-b8b113007af0")
+			(tstamps "30ac6962-5fc2-417f-8f2e-395de95408bc")
 			(units
 				(unit
 					(name "A")
@@ -8952,9 +9096,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "026b968c-0905-489b-b495-915e1c7c65b9")
+			(tstamps "196fb160-6b4f-48bc-9a33-fa9cbf691f7c")
 			(units
 				(unit
 					(name "A")
@@ -9036,9 +9180,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "817d6f93-7f77-47a8-be4c-f7dcf3a74c98")
+			(tstamps "25a0ee93-d91a-4cbd-8e1b-80decd6465f3")
 			(units
 				(unit
 					(name "A")
@@ -9120,9 +9264,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "98e237da-56c7-49a1-aeb2-8c9128137bb5")
+			(tstamps "69c0787c-4798-4aa3-a3f5-7677c71d99a1")
 			(units
 				(unit
 					(name "A")
@@ -9204,9 +9348,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "dc8ab55c-3a74-41f7-a18b-9c9e7981527a")
+			(tstamps "f16a5eb1-af63-45db-b9a6-e45173e303a0")
 			(units
 				(unit
 					(name "A")
@@ -9274,9 +9418,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "18d930f6-3582-4884-8868-77d89c1378b0")
+			(tstamps "03f4d9d4-fe64-4864-b3c3-cb5ae1cb9d17")
 			(units
 				(unit
 					(name "A")
@@ -9368,9 +9512,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "92586c81-7872-481f-8726-81aa64412771")
+			(tstamps "c33a0302-7029-4615-ae5e-8f91f2d4b5ea")
 			(units
 				(unit
 					(name "A")
@@ -9462,9 +9606,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "9e880b67-04d3-4954-972e-f00eb5e8583b")
+			(tstamps "0c45b96a-1d6e-4eca-b56f-ad8578ed01d1")
 			(units
 				(unit
 					(name "A")
@@ -9556,9 +9700,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "6da99975-50cf-40a6-9a76-d561768b119f")
+			(tstamps "3f0c59b5-5031-4a8b-ad86-0f482740b5ce")
 			(units
 				(unit
 					(name "A")
@@ -9650,9 +9794,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "2070a135-0989-4607-a1d1-a4adbb1b5092")
+			(tstamps "b9ca1a55-362b-4527-b886-8c835638fda2")
 			(units
 				(unit
 					(name "A")
@@ -9744,9 +9888,9 @@
 			)
 			(sheetpath
 				(names "/Panel/")
-				(tstamps "/8a37a924-8f57-4351-8c39-ab195d01ef18/")
+				(tstamps "/6a7c1db7-dd47-45d8-9f75-684fe6697623/")
 			)
-			(tstamps "a2f6be67-6aae-459d-87c0-4f8258a1fce7")
+			(tstamps "112be9f1-d062-4784-b5bb-242caf497946")
 			(units
 				(unit
 					(name "A")
@@ -11974,6 +12118,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "J7")
+				(pin "2")
+				(pinfunction "Ext_2")
+				(pintype "passive")
+			)
+			(node
 				(ref "R1")
 				(pin "2")
 				(pintype "passive")
@@ -13072,6 +13222,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C51")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "J3")
 				(pin "1")
 				(pinfunction "In_1")
@@ -13086,6 +13241,22 @@
 		)
 		(net
 			(code "85")
+			(name "Net-(J7-In)")
+			(class "Default")
+			(node
+				(ref "C51")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "1")
+				(pinfunction "In_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "86")
 			(name "Net-(L5-Pad1)")
 			(class "POWER")
 			(node
@@ -13107,7 +13278,7 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "87")
 			(name "Net-(L6-Pad1)")
 			(class "POWER")
 			(node
@@ -13129,7 +13300,7 @@
 			)
 		)
 		(net
-			(code "87")
+			(code "88")
 			(name "Net-(R31-Pad2)")
 			(class "Default")
 			(node
@@ -13149,7 +13320,7 @@
 			)
 		)
 		(net
-			(code "88")
+			(code "89")
 			(name "Net-(RN1-R1.1)")
 			(class "Default")
 			(node
@@ -13166,7 +13337,7 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "90")
 			(name "Net-(RN1-R2.1)")
 			(class "Default")
 			(node
@@ -13183,7 +13354,7 @@
 			)
 		)
 		(net
-			(code "90")
+			(code "91")
 			(name "Net-(RN1-R3.1)")
 			(class "Default")
 			(node
@@ -13200,7 +13371,7 @@
 			)
 		)
 		(net
-			(code "91")
+			(code "92")
 			(name "Net-(RN1-R4.1)")
 			(class "Default")
 			(node
@@ -13217,7 +13388,7 @@
 			)
 		)
 		(net
-			(code "92")
+			(code "93")
 			(name "Net-(RN2-R1.1)")
 			(class "Default")
 			(node
@@ -13234,7 +13405,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "94")
 			(name "Net-(RN2-R2.1)")
 			(class "Default")
 			(node
@@ -13251,7 +13422,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "95")
 			(name "Net-(RN2-R3.1)")
 			(class "Default")
 			(node
@@ -13268,7 +13439,7 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "96")
 			(name "Net-(RN2-R4.1)")
 			(class "Default")
 			(node
@@ -13285,7 +13456,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "97")
 			(name "Net-(RN3-R1.1)")
 			(class "Default")
 			(node
@@ -13302,7 +13473,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "98")
 			(name "Net-(RN3-R2.1)")
 			(class "Default")
 			(node
@@ -13319,7 +13490,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "99")
 			(name "Net-(RN3-R3.1)")
 			(class "Default")
 			(node
@@ -13336,7 +13507,7 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "100")
 			(name "Net-(RN3-R4.1)")
 			(class "Default")
 			(node
@@ -13353,7 +13524,7 @@
 			)
 		)
 		(net
-			(code "100")
+			(code "101")
 			(name "Net-(RN4-R1.1)")
 			(class "Default")
 			(node
@@ -13370,7 +13541,7 @@
 			)
 		)
 		(net
-			(code "101")
+			(code "102")
 			(name "Net-(RN4-R2.1)")
 			(class "Default")
 			(node
@@ -13387,7 +13558,7 @@
 			)
 		)
 		(net
-			(code "102")
+			(code "103")
 			(name "Net-(RN4-R3.1)")
 			(class "Default")
 			(node
@@ -13404,7 +13575,7 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "104")
 			(name "Net-(RN4-R4.1)")
 			(class "Default")
 			(node
@@ -13421,7 +13592,7 @@
 			)
 		)
 		(net
-			(code "104")
+			(code "105")
 			(name "Net-(RN5-R1.1)")
 			(class "Default")
 			(node
@@ -13438,7 +13609,7 @@
 			)
 		)
 		(net
-			(code "105")
+			(code "106")
 			(name "Net-(RN5-R2.1)")
 			(class "Default")
 			(node
@@ -13455,7 +13626,7 @@
 			)
 		)
 		(net
-			(code "106")
+			(code "107")
 			(name "Net-(RN5-R3.1)")
 			(class "Default")
 			(node
@@ -13472,7 +13643,7 @@
 			)
 		)
 		(net
-			(code "107")
+			(code "108")
 			(name "Net-(RN5-R4.1)")
 			(class "Default")
 			(node
@@ -13489,7 +13660,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "109")
 			(name "Net-(RN6-R1.1)")
 			(class "Default")
 			(node
@@ -13506,7 +13677,7 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "110")
 			(name "Net-(RN6-R2.1)")
 			(class "Default")
 			(node
@@ -13523,7 +13694,7 @@
 			)
 		)
 		(net
-			(code "110")
+			(code "111")
 			(name "Net-(RN6-R3.1)")
 			(class "Default")
 			(node
@@ -13540,7 +13711,7 @@
 			)
 		)
 		(net
-			(code "111")
+			(code "112")
 			(name "Net-(RN6-R4.1)")
 			(class "Default")
 			(node
@@ -13557,7 +13728,7 @@
 			)
 		)
 		(net
-			(code "112")
+			(code "113")
 			(name "Net-(RN7-R1.1)")
 			(class "Default")
 			(node
@@ -13574,7 +13745,7 @@
 			)
 		)
 		(net
-			(code "113")
+			(code "114")
 			(name "Net-(RN7-R2.1)")
 			(class "Default")
 			(node
@@ -13591,7 +13762,7 @@
 			)
 		)
 		(net
-			(code "114")
+			(code "115")
 			(name "Net-(RN7-R3.1)")
 			(class "Default")
 			(node
@@ -13608,7 +13779,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "116")
 			(name "Net-(RN7-R4.1)")
 			(class "Default")
 			(node
@@ -13625,7 +13796,7 @@
 			)
 		)
 		(net
-			(code "116")
+			(code "117")
 			(name "Net-(RN8-R1.1)")
 			(class "Default")
 			(node
@@ -13642,7 +13813,7 @@
 			)
 		)
 		(net
-			(code "117")
+			(code "118")
 			(name "Net-(RN8-R2.1)")
 			(class "Default")
 			(node
@@ -13659,7 +13830,7 @@
 			)
 		)
 		(net
-			(code "118")
+			(code "119")
 			(name "Net-(RN8-R3.1)")
 			(class "Default")
 			(node
@@ -13676,7 +13847,7 @@
 			)
 		)
 		(net
-			(code "119")
+			(code "120")
 			(name "Net-(RN8-R4.1)")
 			(class "Default")
 			(node
@@ -13693,7 +13864,7 @@
 			)
 		)
 		(net
-			(code "120")
+			(code "121")
 			(name "Net-(RN9-R1.1)")
 			(class "Default")
 			(node
@@ -13710,7 +13881,7 @@
 			)
 		)
 		(net
-			(code "121")
+			(code "122")
 			(name "Net-(RN9-R2.1)")
 			(class "Default")
 			(node
@@ -13727,7 +13898,7 @@
 			)
 		)
 		(net
-			(code "122")
+			(code "123")
 			(name "Net-(RN9-R3.1)")
 			(class "Default")
 			(node
@@ -13744,7 +13915,7 @@
 			)
 		)
 		(net
-			(code "123")
+			(code "124")
 			(name "Net-(RN9-R4.1)")
 			(class "Default")
 			(node
@@ -13761,7 +13932,7 @@
 			)
 		)
 		(net
-			(code "124")
+			(code "125")
 			(name "Net-(RN10-R1.1)")
 			(class "Default")
 			(node
@@ -13778,7 +13949,7 @@
 			)
 		)
 		(net
-			(code "125")
+			(code "126")
 			(name "Net-(RN10-R2.1)")
 			(class "Default")
 			(node
@@ -13795,7 +13966,7 @@
 			)
 		)
 		(net
-			(code "126")
+			(code "127")
 			(name "Net-(RN10-R3.1)")
 			(class "Default")
 			(node
@@ -13812,7 +13983,7 @@
 			)
 		)
 		(net
-			(code "127")
+			(code "128")
 			(name "Net-(RN10-R4.1)")
 			(class "Default")
 			(node
@@ -13829,7 +14000,7 @@
 			)
 		)
 		(net
-			(code "128")
+			(code "129")
 			(name "Net-(RN11-R1.1)")
 			(class "Default")
 			(node
@@ -13846,7 +14017,7 @@
 			)
 		)
 		(net
-			(code "129")
+			(code "130")
 			(name "Net-(RN11-R2.1)")
 			(class "Default")
 			(node
@@ -13863,7 +14034,7 @@
 			)
 		)
 		(net
-			(code "130")
+			(code "131")
 			(name "Net-(RN11-R3.1)")
 			(class "Default")
 			(node
@@ -13880,7 +14051,7 @@
 			)
 		)
 		(net
-			(code "131")
+			(code "132")
 			(name "Net-(RN11-R4.1)")
 			(class "Default")
 			(node
@@ -13897,7 +14068,7 @@
 			)
 		)
 		(net
-			(code "132")
+			(code "133")
 			(name "Net-(RN12-R1.1)")
 			(class "Default")
 			(node
@@ -13914,7 +14085,7 @@
 			)
 		)
 		(net
-			(code "133")
+			(code "134")
 			(name "Net-(RN12-R2.1)")
 			(class "Default")
 			(node
@@ -13931,7 +14102,7 @@
 			)
 		)
 		(net
-			(code "134")
+			(code "135")
 			(name "Net-(RN12-R3.1)")
 			(class "Default")
 			(node
@@ -13948,7 +14119,7 @@
 			)
 		)
 		(net
-			(code "135")
+			(code "136")
 			(name "Net-(RN12-R4.1)")
 			(class "Default")
 			(node
@@ -13965,7 +14136,7 @@
 			)
 		)
 		(net
-			(code "136")
+			(code "137")
 			(name "Net-(U2-ILIM)")
 			(class "Default")
 			(node
@@ -13981,7 +14152,7 @@
 			)
 		)
 		(net
-			(code "137")
+			(code "138")
 			(name "Net-(U2-OUT)")
 			(class "Default")
 			(node
@@ -14008,7 +14179,7 @@
 			)
 		)
 		(net
-			(code "138")
+			(code "139")
 			(name "Net-(U5-P0.0{slash}VREF)")
 			(class "Default")
 			(node
@@ -14024,7 +14195,7 @@
 			)
 		)
 		(net
-			(code "139")
+			(code "140")
 			(name "Net-(U5-P2.4{slash}ADC)")
 			(class "Default")
 			(node
@@ -14045,7 +14216,7 @@
 			)
 		)
 		(net
-			(code "140")
+			(code "141")
 			(name "Net-(U5-P2.5{slash}ADC)")
 			(class "Default")
 			(node
@@ -14066,7 +14237,7 @@
 			)
 		)
 		(net
-			(code "141")
+			(code "142")
 			(name "VCOAX")
 			(class "POWER")
 			(node
@@ -14114,7 +14285,7 @@
 			)
 		)
 		(net
-			(code "142")
+			(code "143")
 			(name "VHOLD")
 			(class "POWER")
 			(node
@@ -14147,7 +14318,7 @@
 			)
 		)
 		(net
-			(code "143")
+			(code "144")
 			(name "VLED")
 			(class "POWER")
 			(node
@@ -14462,7 +14633,7 @@
 			)
 		)
 		(net
-			(code "144")
+			(code "145")
 			(name "VMAIN")
 			(class "POWER")
 			(node
@@ -14510,7 +14681,7 @@
 			)
 		)
 		(net
-			(code "146")
+			(code "147")
 			(name "unconnected-(U1-NC-Pad4)")
 			(class "Default")
 			(node
@@ -14521,7 +14692,7 @@
 			)
 		)
 		(net
-			(code "147")
+			(code "148")
 			(name "unconnected-(U5-N{slash}C-Pad2)")
 			(class "Default")
 			(node
@@ -14532,7 +14703,7 @@
 			)
 		)
 		(net
-			(code "148")
+			(code "149")
 			(name "unconnected-(U5-P1.5-Pad20)")
 			(class "Default")
 			(node
@@ -14543,7 +14714,7 @@
 			)
 		)
 		(net
-			(code "149")
+			(code "150")
 			(name "unconnected-(U5-P1.6-Pad19)")
 			(class "Default")
 			(node
@@ -14554,7 +14725,7 @@
 			)
 		)
 		(net
-			(code "150")
+			(code "151")
 			(name "unconnected-(U5-P2.6-Pad11)")
 			(class "Default")
 			(node
@@ -14565,7 +14736,7 @@
 			)
 		)
 		(net
-			(code "151")
+			(code "152")
 			(name "unconnected-(U5-P3.0-Pad10)")
 			(class "Default")
 			(node
@@ -14576,7 +14747,7 @@
 			)
 		)
 		(net
-			(code "152")
+			(code "153")
 			(name "unconnected-(U5-P3.1-Pad9)")
 			(class "Default")
 			(node
@@ -14587,7 +14758,7 @@
 			)
 		)
 		(net
-			(code "153")
+			(code "154")
 			(name "unconnected-(U5-P3.2-Pad8)")
 			(class "Default")
 			(node
@@ -14598,7 +14769,7 @@
 			)
 		)
 		(net
-			(code "154")
+			(code "155")
 			(name "unconnected-(U5-P3.3-Pad7)")
 			(class "Default")
 			(node
@@ -14609,7 +14780,7 @@
 			)
 		)
 		(net
-			(code "155")
+			(code "156")
 			(name "unconnected-(U5-P3.4-Pad6)")
 			(class "Default")
 			(node
@@ -14620,7 +14791,7 @@
 			)
 		)
 		(net
-			(code "156")
+			(code "157")
 			(name "unconnected-(U19-QH'-Pad9)")
 			(class "Default")
 			(node
