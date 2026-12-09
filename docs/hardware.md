@@ -189,14 +189,15 @@ pinout). The G grade (C6033318) had 1 in stock on 2026-11-02, the I grade 13.
 | 32 | P0.1 | FAULT_N | in | TPS2553 FAULT, 100 k pull-up, port-match wake |
 | 31 | P0.2 | SENSE | in + ana | VCOAX divider: port-match wake on both edges and ADC0.0 at once (PRTDRV.COEX); C2 10 nF |
 | 30 | P0.3 | SCAP_ADC | ana | 1 M / 1 M + 100 nF (ADC0.1) |
-| 29 | P0.4 | TP_TX | out | UART0 TX test point (bootloader, debug prints) |
-| 28 | P0.5 | TP_RX | in | UART0 RX test point |
+| 29 | P0.4 | TP_TX | out | UART0 TX: TP7, → R40 4k7 → CH340C RXD (bootloader, telemetry) |
+| 28 | P0.5 | TP_RX | in | UART0 RX: TP8, ← R39 4k7 ← CH340C TXD |
 | 27 | P0.6 | LNA_EN | out | 10 k pull-down: LNA off during reset |
 | 26 | P0.7 | LNA_PATH | out | input SPDT U6; 10 k pull-down = bypass |
 | 25, 24, 23 | P1.0–P1.2 | SW_V1..V3 | out | both PE42582; 10 k pull-downs = THRU |
 | 22 | P1.3 | LNA_PATH_OUT | out | output SPDT U7; 10 k pull-down = bypass |
 | 21 | P1.4 | FMN | out | FM notch SPDTs (DNP option); 10 k pull-down |
-| 20, 19 | P1.5, P1.6 | — | out | spare, driven low; keeps distance to the beacon |
+| 20 | P1.5 | USB_DET | in | VBUS 47 k / 68 k (2.96 V with USB plugged): the UART only transmits when high |
+| 19 | P1.6 | — | out | spare, driven low; keeps distance to the beacon |
 | 18 | P1.7 | BEACON | out | PCA CEX0 into the coax tap during a reply, low otherwise |
 | 17–14 | P2.0–P2.3 | LED_SER, LED_SCK, LED_RCK, LED_OE_N | out | lamp chain; 10 k pull-up on OE_N |
 | 13 | P2.4 | ILNA_ADC | ana | INA180A2 out (ADC0.13; not a crossbar pin) |
@@ -344,6 +345,7 @@ layers, every part on top.
 
 * MCU: EFM8BB52F32I-C-QFN32 (U5, pin map above), with R34 (10 k C2D
   pull-up, keeps the factory bootloader out) and TP7/TP8 (UART0 TX/RX).
+* USB debug / flash port J8 (USB-C on the left edge), see below.
 * Back-channel tap at J3: BEACON (P1.7) → R31 4k7 / R32 51 Ω pad next to
   the MCU, → R33 1 kΩ → C47 100 pF C0G at the J3 centre pin. Firmware and
   docs name them R_BCN1–3 and C_BCN.
@@ -379,6 +381,35 @@ and the signal leaves through J3 to the RTL-SDR.
 - With nothing on J7, the line is a 10 mm open stub, which is negligible up
   to 1.8 GHz.
 - **VERIFY** S21 and S11 between J3 and J7 with a VNA and a U.FL pigtail.
+
+**USB debug / flash port (J8).** A USB-C receptacle (HRO TYPE-C-31-M-12)
+on the left edge carries a CH340C USB-UART to the MCU's UART0. It is built so
+the bias-T supply and its current reading stay untouched while you watch the
+box:
+
+- The CH340C (U21) runs from its own MCP1700 (U22, `3V3_USB`) fed by VBUS,
+  never from the board's 3V3. Unplugged, it is dead and draws nothing.
+- R39/R40 (4k7) sit in TXD/RXD, so neither side can back-feed the other
+  through the I/O clamp diodes.
+- The firmware keeps P0.4 low and the UART off unless USB_DET (P1.5, VBUS
+  47 k / 68 k) is high, so the TX line never feeds an unpowered CH340C.
+- VBUS reaches the box only through the **JP1** jumper (2.54 mm header, hand
+  fitted) and D6 (B5819W) into VMAIN, after the LM66100 ideal diode: it can
+  never get into VCOAX or the coax. **JP1 open** (normal): the box runs from
+  the bias-T, USB is data only. **JP1 fitted**: the box runs from USB with no
+  RTL-SDR at all (I_TOT then reads 0, the LNA still gets about 4.6 V).
+- The coax shunt R35 is in the centre conductor (high side), so the USB
+  ground does not change I_TOT. The ground loop PC → RTL-SDR → coax shield →
+  box → USB → PC is closed, though: harmless at DC, but if HF noise from the
+  PC shows up, use a USB isolator (ADuM3160/4160) in front of J8.
+- Q1/Q2 (MMBT3904, 10 k bases) are the usual DTR/RTS auto-boot pair: RTS#
+  pulls RSTb, DTR# pulls C2D, so `host/coax_uart.py --boot` (or `efm8load.py`)
+  can enter the factory bootloader without touching the board.
+- CC1/CC2 have 5.1 k Rd, so a C-to-C cable works; USBLC6-2SC6 (U23) on D+/D−.
+
+Telemetry is 38400 Bd 8N1, one ASCII line per event (`firmware/src/telem.h`):
+`F` decoded frames, `X` errors, `D` bias dropouts, `M` measurements, `T`
+trips. `host/coax_uart.py PORT` prints them decoded.
 
 The board is checked by the digital twin in `hardware/twin` (README there):
 pad → net against the data sheets, the lamp map, the analog set-points against

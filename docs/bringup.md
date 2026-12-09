@@ -155,9 +155,24 @@ in step 5 does not apply. What to look at instead:
   3V3 domain; right after boot add the hold-up charging current.
 * BUDGET: load J6 pin 2 until I_TOT passes 170 mA: LOW lights and the
   reply carries BUDGET; it clears below 160 mA.
-* Programming: C2 as before, or the factory UART bootloader on TP_TX/TP_RX
-  (hold C2D low during reset, then `efm8load.py`, AN945). Erase the security
-  page and lock the flash for a finished box.
+* Programming: C2 on J1 as before, or the factory UART bootloader over the
+  USB port J8: `python host/coax_uart.py PORT --boot` (DTR/RTS pull C2D low
+  through a reset), then `efm8load.py` at 115200 Bd (AN945). Erase the
+  security page and lock the flash for a finished box.
+
+### USB debug port (J8)
+
+1. JP1 open, box on the bias-T. Note I_TOT, plug USB in: the PC sees a CH340
+   and I_TOT must not move (±1 mA). `B` then `M` lines appear about once per
+   second: `python host/coax_uart.py PORT`.
+2. Send a few commands from the host: every frame shows as `F` (or `X` with
+   the reason), and `D` marks each bias gap the decoder saw.
+3. Unplug USB: no change on the box (TX stays low, the CH340C is unpowered).
+4. RTL-SDR off, JP1 fitted, USB in: the box boots from USB (the PWR lamp
+   stays dark, VCOAX ≈ 0, LNA_VCC ≈ 4.6 V). Remove JP1 again before relying
+   on the current readings.
+5. `--reset` pulses RSTb only; the box must come back running, not in the
+   bootloader.
 
 ## Panel modes and the flash log
 

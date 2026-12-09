@@ -106,14 +106,15 @@ Source of truth: `firmware/src/hal_efm8bb52.c`; checked against the
 | 32 | P0.1 | FAULT_N | in | TPS2553 FAULT, 100 k pull-up; port-match wake |
 | 31 | P0.2 | SENSE | in + ana | VCOAX divider 11k/22k: port-match wake on both edges and ADC0.0 at once (PRTDRV.COEX); C2 10 nF |
 | 30 | P0.3 | SCAP_ADC | ana | supercap / 2 (1 M / 1 M, C11), ADC0.1 |
-| 29 | P0.4 | TP_TX | out | UART0 TX test point (factory bootloader, debug) |
-| 28 | P0.5 | TP_RX | in | UART0 RX test point |
+| 29 | P0.4 | TP_TX | out | UART0 TX → CH340C (J8 USB-C) and TP7: factory bootloader, telemetry |
+| 28 | P0.5 | TP_RX | in | UART0 RX ← CH340C and TP8 |
 | 27 | P0.6 | LNA_EN | out | TPS2553 EN; 10 k pull-down |
 | 26 | P0.7 | LNA_PATH | out | input SPDT U6, 1 = LNA; 10 k pull-down = bypass |
 | 25, 24, 23 | P1.0–P1.2 | SW_V1..V3 | out | both PE42582 (via J6); 10 k pull-downs = F0 THRU |
 | 22 | P1.3 | LNA_PATH_OUT | out | output SPDT U7, same polarity; 10 k pull-down |
 | 21 | P1.4 | FMN | out | FM notch SPDTs; 10 k pull-down |
-| 20, 19 | P1.5, P1.6 | — | out | spare, driven low |
+| 20 | P1.5 | USB_DET | in | VBUS 47 k / 68 k: UART on only with USB plugged |
+| 19 | P1.6 | — | out | spare, driven low |
 | 18 | P1.7 | BEACON | out | PCA CEX0 12.25 MHz during a reply → R31/R32/R33/C47 → coax; low otherwise |
 | 17 | P2.0 | LED_SER | out | 74HC595 chain data (U14 first) |
 | 16 | P2.1 | LED_SCK | out | shift clock |

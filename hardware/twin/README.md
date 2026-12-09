@@ -7,10 +7,10 @@ it catches its fault.
 
 | Layer | Script | What it checks | Needs |
 |---|---|---|---|
-| spec | `spec_ctrl.py` | pin tables (LM66100, TPS2553, INA180, MCP1700, 74HC595, EFM8BB52 vendor symbol), the lamp map, the J6 table and about 90 design-intent assertions, each with its source | – |
-| 1 | `twin_check.py` | pad → net against the spec: supplies, pull-ups and pull-downs, both current monitors (IN+ on the bus side), the coax DC feed with the shunt last, the beacon tap, the 595 chain, all 48 lamps (anode rail, cathode → 2.2 k → the register output that `hal_panel` drives, colour from `docs/panel.md`), the lamp and J6 silk labels, and the snap-off link | Python 3 |
+| spec | `spec_ctrl.py` | pin tables (LM66100, TPS2553, INA180, MCP1700, 74HC595, EFM8BB52 data sheet, CH340C, USB-C, USBLC6-2SC6, MMBT3904), the lamp map, the J6 table and about 120 design-intent assertions, each with its source | – |
+| 1 | `twin_check.py` | pad → net against the spec: supplies, pull-ups and pull-downs, both current monitors (IN+ on the bus side), the coax DC feed with the shunt last, the beacon tap, the 595 chain, all 48 lamps (anode rail, cathode → 2.2 k → the register output that `hal_panel` drives, colour from `docs/panel.md`), the lamp and J6 silk labels, the snap-off link, and the USB debug port (CC Rd, D+/D− with ESD, CH340C on its own LDO apart from the MCU 3V3, 4k7 in TX/RX, the DTR/RTS auto-boot pair, USB_DET divider, VBUS only via the JP1 break and D6 into VMAIN) | Python 3 |
 | 3 | `twin_analog.py` | copper max-flow on the DC path (IPC-2221, 20 K); Kelvin cut test on both shunts; firmware constants (`config.h`, `hal_efm8bb52.c`) recomputed from the fitted values; INA180 range; TPS2553 IOS from RILIM; beacon level; power budget against the V3 bias-T; capacitor ratings | KiCad Python |
-| 4 | `twin_mech.py` | RF passthrough J3 → J7 (length, CPWG Z0 from the drawn width, nothing foreign in the gaps or under the line), 100 × 70 mm outline, parts on top, strip parts above the break slot, J4/J5 aligned, 2.54 mm headers, J3 notch and edge launch, M3 head keep-out | Python 3 |
+| 4 | `twin_mech.py` | RF passthrough J3 → J7 (length, CPWG Z0 from the drawn width, nothing foreign in the gaps or under the line), 100 × 70 mm outline, parts on top, strip parts above the break slot, J4/J5 aligned, 2.54 mm headers, J3 notch and edge launch, USB-C J8 mouth at a board edge, M3 head keep-out | Python 3 |
 | 5 | `twin_dfm.py` | the JLC DFM categories (via-to-pad, pad spacing, slots, silk, rings, THT to SMD). Thermal vias inside an exposed pad are listed as WARN | KiCad Python |
 
 Exit codes: 0 clean, 1 FAIL, 2 missing input, 3 a selftest fault was missed.
