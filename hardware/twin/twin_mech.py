@@ -170,7 +170,7 @@ def rf_passthrough(B, rep):
                   for s in line if _seg_seg(s, t) < s[4] / 2 + RF_GAP + t[4] / 2 - 1e-6})
     ok(not bad, "no foreign track in the CPWG gaps" if not bad else f"foreign tracks in the CPWG gap: {bad}")
     under = sorted({t[6] for t in B.segments if t[5] == "B.Cu" and t[6] != "GND"
-                    for s in line if _seg_seg(s, t) < s[4] / 2 + 1.0 + t[4] / 2})
+                    for s in line if _seg_seg(s, t) < s[4] / 2 + RF_GAP + t[4] / 2})
     ok(not under, "B.Cu under the line is GND only" if not under else f"tracks under the RF line on B.Cu: {under}")
 
 
