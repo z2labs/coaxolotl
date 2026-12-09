@@ -256,8 +256,8 @@ RF_PT = "J7" in fps and "C51" in fps
 if RF_PT:
     put("L5", 93.9, YJ - 1.8, orient("L5", {"2": DOWN}))
     put("C47", 93.9, YJ + 1.8, orient("C47", {"2": UP}))
-    put("C51", 91.3, YJ - 2.3, orient("C51", {"2": DOWN}))
-    put("J7", 91.3, YJ - 6.3, orient("J7", {"1": DOWN}))
+    put("C51", 90.4, YJ - 2.3, orient("C51", {"2": DOWN}))
+    put("J7", 90.4, YJ - 6.5, orient("J7", {"1": DOWN}))   # U.FL courtyard is 5.1 x 4.45: clear of C51 and the H4 head
 
 # ------------------------------------------------------------ 2) lamp strip
 LAMP_X0, LAMP_DX = 5.0, 3.2
