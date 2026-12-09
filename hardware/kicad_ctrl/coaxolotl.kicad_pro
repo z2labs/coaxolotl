@@ -369,6 +369,14 @@
       {
         "netclass": "POWER",
         "pattern": "Net-(L7-*"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "*/VBUS"
+      },
+      {
+        "netclass": "POWER",
+        "pattern": "Net-(D6-*"
       }
     ]
   },

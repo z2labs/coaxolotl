@@ -259,6 +259,12 @@ if RF_PT:
     put("C51", 90.4, YJ - 2.3, orient("C51", {"2": DOWN}))
     put("J7", 90.4, YJ - 6.5, orient("J7", {"1": DOWN}))   # U.FL courtyard is 5.1 x 4.45: clear of C51 and the H4 head
 
+# USB debug / flash port (owner 2026-12-09): J8 USB-C on the left edge between the H1 and H2 screws, mouth flush with
+# the edge (rot 270: the receptacle opening, footprint +y, points out of the board); the CH340C block sits right
+# behind it (soft anchors below), the supply jumper JP1 next to it, the Schottky D6 at VMAIN
+if "J8" in fps:
+    put("J8", 3.4, 47.0, 270)
+
 # ------------------------------------------------------------ 2) lamp strip
 LAMP_X0, LAMP_DX = 5.0, 3.2
 ROW_Y = (8.0, 16.0)
@@ -314,6 +320,8 @@ SOFT = {
     "U1": (52.0, 56.0, 0), "U4": (46.0, 63.0, 0), "U2": (58.0, 43.0, 0),
     "C9": (53.0, 64.0, 90), "D1": (93.0, 48.0, 0),
     "L6": (88.0, 49.0, 90), "L5": (93.0, 54.0, 0), "R24": (84.0, 49.0, 90),
+    "U21": (16.5, 47.0, 90), "U23": (11.0, 53.5, 0), "U22": (11.0, 40.5, 0), "JP1": (13.0, 58.5, 0),
+    "D6": (48.0, 58.0, 0),
 }
 for ref, (x, y, r) in SOFT.items():
     if ref not in fps or ref in where:            # L5 is already placed on the RF passthrough
