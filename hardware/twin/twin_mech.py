@@ -129,9 +129,21 @@ def cpwg_z0(w, s, h=1.6, er=4.5):
     return 60 * math.pi / math.sqrt(ee) / (r1 + r3)
 
 
-RF_MAX = 8.0        # mm J3.1 -> J7.1 [OWNER-RF] "short path"
+RF_MAX = 8.0        # mm J3.1 -> J7.1 straight [OWNER-RF] "short path"
+RF_LEN = 14.0       # mm of drawn line at most
 RF_GAP = 0.3        # mm pour clearance (.kicad_dru)
 Z_OK = (45.0, 58.0)
+
+
+def _seg_d(p, a, b):
+    ax, ay = b[0] - a[0], b[1] - a[1]; L = ax * ax + ay * ay
+    t = 0.0 if L == 0 else max(0.0, min(1.0, ((p[0] - a[0]) * ax + (p[1] - a[1]) * ay) / L))
+    return math.hypot(p[0] - a[0] - ax * t, p[1] - a[1] - ay * t)
+
+
+def _seg_seg(s, t):
+    a, b, c, d = (s[0], s[1]), (s[2], s[3]), (t[0], t[1]), (t[2], t[3])
+    return min(_seg_d(a, c, d), _seg_d(b, c, d), _seg_d(c, a, b), _seg_d(d, a, b))
 
 
 def rf_passthrough(B, rep):
@@ -140,31 +152,26 @@ def rf_passthrough(B, rep):
         rep.add("FAIL", "rf", "J7 U.FL missing"); return
     a, b = B.padxy[("J3", "1")], B.padxy[("J7", "1")]
     d = math.dist(a, b)
-    ok(d <= RF_MAX, f"J3.1 -> J7.1 {d:.1f} mm (<= {RF_MAX:g} mm)")
+    ok(d <= RF_MAX, f"J3.1 -> J7.1 {d:.1f} mm straight (<= {RF_MAX:g} mm)")
     nets = {B.pads[("J3", "1")], B.pads[("J7", "1")]}
-    x0, x1 = min(a[0], b[0]), max(a[0], b[0])
-    on = [sg for sg in B.segments if sg[6] in nets and sg[5] == "F.Cu" and abs(sg[1] - a[1]) < 0.05
-          and abs(sg[3] - a[1]) < 0.05 and abs(sg[0] - sg[2]) > 0.3]
-    cover = sum(abs(sg[2] - sg[0]) for sg in on)
-    ok(cover >= 0.6 * (x1 - x0), f"straight F.Cu line on the J3 axis covers {cover:.1f} of {x1 - x0:.1f} mm")
-    for sg in on:
-        z = cpwg_z0(sg[4], RF_GAP)
-        ok(Z_OK[0] <= z <= Z_OK[1], f"{sg[6]} w {sg[4]:.2f} mm, gap {RF_GAP} mm: Z0 {z:.1f} ohm")
-    # the gap must really be ground: no other net's copper within line edge + gap
-    bad = []
-    for sg in B.segments:
-        if sg[6] in nets or sg[6] == "GND" or sg[5] != "F.Cu":
-            continue
-        for ln in on:
-            lo, hi = min(ln[0], ln[2]), max(ln[0], ln[2])
-            for (px, py) in ((sg[0], sg[1]), (sg[2], sg[3]), ((sg[0] + sg[2]) / 2, (sg[1] + sg[3]) / 2)):
-                if lo <= px <= hi and abs(py - ln[1]) < ln[4] / 2 + RF_GAP + sg[4] / 2:
-                    bad.append(sg[6])
-    ok(not bad, "no foreign track in the CPWG gaps" if not bad else f"foreign tracks in the CPWG gap: {sorted(set(bad))}")
-    under = [sg[6] for sg in B.segments if sg[5] == "B.Cu" and sg[6] not in ("GND",) and
-             any(min(ln[0], ln[2]) - 0.5 <= (sg[0] + sg[2]) / 2 <= max(ln[0], ln[2]) + 0.5 and
-                 abs((sg[1] + sg[3]) / 2 - ln[1]) < ln[4] / 2 + 1.0 for ln in on)]
-    ok(not under, "B.Cu under the line is GND only" if not under else f"tracks under the RF line on B.Cu: {sorted(set(under))}")
+    # the line: F.Cu segments of the two RF nets, minus the taps that end on another part's pad (L5, C47)
+    taps = [xy for (r, n), xy in B.padxy.items() if B.pads.get((r, n)) in nets and r not in ("J3", "J7", "C51")]
+    line = [s for s in B.segments if s[6] in nets and s[5] == "F.Cu"
+            and not any(math.dist(e, t) < 0.05 for t in taps for e in ((s[0], s[1]), (s[2], s[3])))]
+    total = sum(math.dist((s[0], s[1]), (s[2], s[3])) for s in line)
+    ok(line and total <= RF_LEN, f"{len(line)} line segments, {total:.1f} mm (<= {RF_LEN:g} mm)")
+    zs = [cpwg_z0(s[4], RF_GAP) for s in line]
+    for s, z in zip(line, zs):
+        if not (Z_OK[0] <= z <= Z_OK[1]):
+            ok(False, f"{s[6]} w {s[4]:.2f} mm, gap {RF_GAP} mm: Z0 {z:.1f} ohm")
+    if zs and all(Z_OK[0] <= z <= Z_OK[1] for z in zs):
+        ok(True, f"CPWG Z0 {min(zs):.1f}-{max(zs):.1f} ohm (w {min(s[4] for s in line):.1f}-{max(s[4] for s in line):.1f} mm, gap {RF_GAP} mm)")
+    bad = sorted({t[6] for t in B.segments if t[5] == "F.Cu" and t[6] not in nets and t[6] != "GND"
+                  for s in line if _seg_seg(s, t) < s[4] / 2 + RF_GAP + t[4] / 2 - 1e-6})
+    ok(not bad, "no foreign track in the CPWG gaps" if not bad else f"foreign tracks in the CPWG gap: {bad}")
+    under = sorted({t[6] for t in B.segments if t[5] == "B.Cu" and t[6] != "GND"
+                    for s in line if _seg_seg(s, t) < s[4] / 2 + 1.0 + t[4] / 2})
+    ok(not under, "B.Cu under the line is GND only" if not under else f"tracks under the RF line on B.Cu: {under}")
 
 
 def _parts(B):
@@ -194,12 +201,12 @@ WITNESSES = [
     ("part on the bottom", lambda B: B.layer.__setitem__("C6", "B.Cu"), "bottom"),
     ("U.FL 10 mm away", lambda B: _move(B, "J7", -10, 0), "J3.1 -> J7.1"),
     ("RF line 0.4 mm wide", lambda B: B.segments.__setitem__(slice(None), [s[:4] + (0.4,) + s[5:] if s[6] ==
-                                       B.pads[("J7", "1")] else s for s in B.segments]), "Z0"),
-    ("signal track in the CPWG gap", lambda B: B.segments.append((B.padxy[("C51", "1")][0], B.padxy[("C51", "1")][1] - 1.0,
-                                       B.padxy[("C51", "2")][0], B.padxy[("C51", "1")][1] - 1.0, 0.2, "F.Cu", "/MCU/SENSE")),
+                                       B.pads[("J3", "1")] and s[4] > 1.0 else s for s in B.segments]), "Z0"),
+    ("signal track in the CPWG gap", lambda B: B.segments.append((B.padxy[("C51", "2")][0] + 0.9, B.padxy[("C51", "2")][1],
+                                       B.padxy[("C51", "2")][0] + 0.9, B.padxy[("C51", "2")][1] - 1.0, 0.2, "F.Cu", "/MCU/SENSE")),
      "CPWG gap"),
-    ("track under the line on B.Cu", lambda B: B.segments.append((B.padxy[("C51", "1")][0], B.padxy[("C51", "1")][1],
-                                       B.padxy[("C51", "2")][0], B.padxy[("C51", "1")][1], 0.2, "B.Cu", "/MCU/SENSE")),
+    ("track under the line on B.Cu", lambda B: B.segments.append((B.padxy[("C51", "1")][0] - 0.5, B.padxy[("C51", "1")][1],
+                                       B.padxy[("C51", "1")][0] + 0.5, B.padxy[("C51", "1")][1], 0.2, "B.Cu", "/MCU/SENSE")),
      "under the RF line"),
 ]
 

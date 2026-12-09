@@ -122,14 +122,19 @@ def keepouts(board):
         pts = [(x_a, y_a), (x_b, y_a), (x_b, y_b), (x_a, y_b)]
         out.append('    (keepout "" (polygon F.Cu 0 ' + " ".join(f"{x * 1000:.0f} {-y * 1000:.0f}" for x, y in pts) + "))")
     # RF passthrough J3 -> C51 -> J7: no other net in the CPWG gaps on F.Cu, nothing cutting the GND under the line
-    # on B.Cu (the router only; the drawn line itself and the GND pour are not affected)
+    # on B.Cu. Bands around the drawn (locked) line segments >= 1.0 mm wide on the two RF nets; the line itself and
+    # the GND pour are not affected.
     if "J7" in fps and "J3" in fps:
-        x_a = pcbnew.ToMM(fps["J7"].FindPadByNumber("1").GetPosition().x) - 2.2
-        x_b = pcbnew.ToMM(fps["J3"].FindPadByNumber("1").GetPosition().x) - 0.6
-        yc = pcbnew.ToMM(fps["J3"].FindPadByNumber("1").GetPosition().y)
-        for layer, hw in (("F.Cu", 1.0), ("B.Cu", 2.0)):
-            pts = [(x_a, yc - hw), (x_b, yc - hw), (x_b, yc + hw), (x_a, yc + hw)]
-            out.append(f'    (keepout "" (polygon {layer} 0 ' + " ".join(f"{x * 1000:.0f} {-y * 1000:.0f}" for x, y in pts) + "))")
+        rfn = {fps["J3"].FindPadByNumber("1").GetNetname(), fps["J7"].FindPadByNumber("1").GetNetname()}
+        for t in board.GetTracks():
+            if t.GetClass() == "PCB_VIA" or t.GetNetname() not in rfn or pcbnew.ToMM(t.GetWidth()) < 1.0:
+                continue
+            ax, ay = pcbnew.ToMM(t.GetStart().x), pcbnew.ToMM(t.GetStart().y)
+            bx, by = pcbnew.ToMM(t.GetEnd().x), pcbnew.ToMM(t.GetEnd().y)
+            for layer, m in (("F.Cu", 1.0), ("B.Cu", 2.0)):
+                pts = [(min(ax, bx) - m, min(ay, by) - m), (max(ax, bx) + m, min(ay, by) - m),
+                       (max(ax, bx) + m, max(ay, by) + m), (min(ax, bx) - m, max(ay, by) + m)]
+                out.append(f'    (keepout "" (polygon {layer} 0 ' + " ".join(f"{x * 1000:.0f} {-y * 1000:.0f}" for x, y in pts) + "))")
     return "\n".join(out)
 
 

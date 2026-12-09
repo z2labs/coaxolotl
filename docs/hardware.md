@@ -367,7 +367,7 @@ layers, every part on top.
 | 9, 10 | GND | |
 
 **RF passthrough (J7, U.FL).** A U.FL jack (Hirose U.FL-R-SMT-1, C88373)
-sits on the J3 axis about 7 mm in from the SMA. An external RF switch filter
+sits about 7 mm in from the SMA (the line runs along the J3 axis, then turns up through C51). An external RF switch filter
 bank can be inserted into the RTL-SDR's RF path this way: its output goes to J7,
 and the signal leaves through J3 to the RTL-SDR.
 - C51, a 100 nF DC block, keeps the coax bias off the bank. Shunt parts there
@@ -376,7 +376,7 @@ and the signal leaves through J3 to the RTL-SDR.
 - The DC feed L5 and the beacon cap C47 tap the line on the J3 side of C51.
 - The line is a 50 Ω grounded CPWG: 1.4 mm wide, with a 0.3 mm gap to the GND
   pour. B.Cu under it is solid GND, and a GND via fence runs either side.
-- With nothing on J7, the line is a 7 mm open stub, which is negligible up
+- With nothing on J7, the line is a 10 mm open stub, which is negligible up
   to 1.8 GHz.
 - **VERIFY** S21 and S11 between J3 and J7 with a VNA and a U.FL pigtail.
 
