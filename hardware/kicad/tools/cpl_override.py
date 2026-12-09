@@ -59,10 +59,23 @@ for row in (csv.DictReader(open(bomf[0], encoding="utf-8")) if bomf else []):
 # identical land pattern of KT-0603Y (C2287) has the mark at pad 2 too and calls pin 2 K. JLC places by the land
 # pattern's mark, so the mark decides: value = True when the marked cathode is NOT pad 1.
 CATHODE_NOT_PAD1 = {"C965800": True}
+# Parts whose EasyEDA pad numbering differs from KiCad's, so the rotfix fit fell back to geometry and turned them:
+# U.FL C88373: EasyEDA pad 2 = centre contact, 1/3 = ground tabs (KiCad: 1 = centre, 2 = ground). By function both
+# footprints have the centre contact on local -x with the ground tabs on x = 0 (KiCad) / x = +0.625 mm (EasyEDA,
+# 10 mil units: tabs 0.625, +-1.5; centre -1.133), so JLC rot = KiCad rot and the JLC origin sits at local
+# (-0.55, 0) mm, the least-squares fit of the three pads. Owner's JLC preview 2026-12-09: the centre pin pointed
+# at a ground tab (90 deg off).
+BY_FUNCTION = {"C88373": (0.0, -0.55, 0.0)}           # LCSC -> (rotation added to KiCad's, local dx, dy mm)
 PIN1_FLIP = {"C2869734": "LM66100DCKR SC-70-6", "C55266": "TPS2553DBVR SOT-23-6"}
 for ref, code in lcsc_of.items():
     if code in PIN1_FLIP:
         OV.setdefault(ref, None)
+    if code in BY_FUNCTION and ref in pos:
+        radd, lx, ly = BY_FUNCTION[code]
+        x, y, rot = float(pos[ref]["PosX"]), float(pos[ref]["PosY"]), float(pos[ref]["Rot"]) % 360
+        a = math.radians(rot)                   # .pos file: y up, rotation counter-clockwise
+        OV[ref] = (f"{x + lx * math.cos(a) - ly * math.sin(a):.4f}mm", f"{y + lx * math.sin(a) + ly * math.cos(a):.4f}mm",
+                   f"{(rot + radd) % 360:.0f}")
 FLIP = set()
 for ref, code in lcsc_of.items():
     if re.fullmatch(r"D\d+", ref) and CATHODE_NOT_PAD1.get(code, pin1_is_anode(code)):
@@ -83,6 +96,7 @@ for k, v in OV.items():
 rep = os.path.join(D, "rotfix_report.csv")
 if os.path.exists(rep):
     geo = [r["Designator"] for r in csv.DictReader(open(rep, encoding="utf-8"))
-           if "by geometry" in r.get("Matched by", "") and lcsc_of.get(r["Designator"]) not in PIN1_FLIP]
+           if "by geometry" in r.get("Matched by", "") and lcsc_of.get(r["Designator"]) not in PIN1_FLIP
+           and lcsc_of.get(r["Designator"]) not in BY_FUNCTION]
     print("WARNING pin 1 unverified (geometry fit, check the JLC preview):", ", ".join(geo) if geo else "none")
 print("diode cathode mark not on pad 1 in EasyEDA, rotated 180:", ", ".join(sorted(FLIP, key=lambda s: int(s[1:]))) or "none")
