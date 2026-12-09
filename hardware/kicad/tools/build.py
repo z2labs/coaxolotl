@@ -481,8 +481,8 @@ def sheet_mcu_bb52(lib) -> DSheet:
                 "30": "SCAP_ADC", "1": "VREF", "31": "SENSE", "12": "ITOT_ADC", "28": "TP_RX", "29": "TP_TX",
                 "27": "LNA_EN", "26": "LNA_PATH", "25": "SW_V1", "24": "SW_V2", "23": "SW_V3",
                 "22": "LNA_PATH_OUT", "21": "FMN", "17": "LED_SER", "16": "LED_SCK", "15": "LED_RCK",
-                "14": "LED_OE_N", "18": "BEACON",
-                **{n: None for n in ("2", "6", "7", "8", "9", "10", "11", "19", "20")}},
+                "14": "LED_OE_N", "18": "BEACON", "20": "USB_DET",
+                **{n: None for n in ("2", "6", "7", "8", "9", "10", "11", "19")}},
                txt=(168.91, 176.53)))
     s.add(C("C15", "100nF/16V/10%", 172.72, 69.85, "+3V3", "GND", Place="U5.3 (closest)"))
     s.add(C("C14", "1uF/16V/10%", 193.04, 69.85, "+3V3", "GND", Place="U5.3"))
@@ -553,8 +553,11 @@ def sheet_mcu_bb52(lib) -> DSheet:
         s.hlabel(net, *end, "R", "output")
     end = s.pw("U5", "29", (200.66, None))
     s.label("TP_TX", *end)
-    for num in ("10", "9", "8", "7", "6", "20", "19", "11", "2"):
+    for num in ("10", "9", "8", "7", "6", "19", "11", "2"):
         s.nc("U5", num)
+    s.label("USB_DET", *s.pt("U5", "20"))
+    s.label("RST_N", *s.pt("U5", "4"), 180)
+    usb_debug(s)
     s.intent("J1: 1=GND 2=C2D 3=C2CK 4=3V3. TP7/TP8: UART0 for the factory bootloader (C2D low at reset).",
              86.36, 73.66)
     s.intent("QFN32: own BEACON pin (P1.7 = PCA CEX0 during a reply), C2D not shared, 9 spares driven low.",
@@ -566,6 +569,99 @@ def sheet_mcu_bb52(lib) -> DSheet:
     s.intent("SYSCLK = HFOSC0/8 = 3.0625 MHz, Snooze when idle (no clock, no spurs). ILNA RC: fc = 1.6 kHz",
              78.74, 190.5)
     return s
+
+
+def usb_debug(s):
+    """USB debug / flash port J8 (owner 2026-12-09): CH340C bridge on its own 3.3 V LDO from VBUS, never from the
+    board's +3V3; 4k7 in TX and RX so an unpowered side is not fed through the other's ESD diodes; DTR/RTS
+    auto-boot pair (RTS# low + DTR# high: RST low; DTR# low + RTS# high: C2D low = factory UART bootloader, AN945;
+    both low: nothing, so a terminal opening the port resets nothing); USB_DET (VBUS 47k/68k) turns the firmware's
+    UART on. VBUS reaches the board supply only through jumper JP1 and the Schottky D6 into VMAIN, after the
+    LM66100 ideal diode, which keeps it off the coax. Pin tables: [DS-CH340] WCH CH340DS1, HRO TYPE-C-31-M-12,
+    ST USBLC6-2SC6, MMBT3904, B5819W."""
+    X0 = 254.0
+    s.frame(X0, 53.34, 154.94, 142.24, "USB debug / flash port J8 (CH340C, 38400 8N1)")
+    s.zone = "DIGITAL"
+    s.add(Part("J8", "Connector:USB_C_Receptacle_USB2.0_16P", "USB-C(DEBUG)", 271.78, 99.06, 0,
+               "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
+               {"A4": "VBUS", "A9": "VBUS", "B4": "VBUS", "B9": "VBUS", "A1": "GND", "A12": "GND", "B1": "GND",
+                "B12": "GND", "S1": "GND", "A5": "USB_CC1", "B5": "USB_CC2", "A6": "USB_DP", "B6": "USB_DP",
+                "A7": "USB_DM", "B7": "USB_DM", "A8": None, "B8": None},
+               {"MPN": "TYPE-C-31-M-12", "Place": "edge"}, txt=(271.78, 71.12, None)))
+    for p, n in (("A4", "VBUS"), ("A9", "VBUS"), ("B4", "VBUS"), ("B9", "VBUS"), ("A5", "USB_CC1"),
+                 ("B5", "USB_CC2"), ("A6", "USB_DP"), ("B6", "USB_DP"), ("A7", "USB_DM"), ("B7", "USB_DM")):
+        s.label(n, *s.pt("J8", p))
+    for p in ("A8", "B8"):
+        s.nc("J8", p)
+    for p in ("A1", "A12", "B1", "B12", "S1"):
+        s.gnd("J8", p)
+    s.add(R("R37", "5k1/1%", 297.18, 129.54, "USB_CC1", "GND", Note="UFP: Rd on CC1"))
+    s.add(R("R38", "5k1/1%", 304.8, 129.54, "USB_CC2", "GND", Note="UFP: Rd on CC2"))
+    s.label("USB_CC1", *s.pt("R37", "1")); s.gnd("R37", "2")
+    s.label("USB_CC2", *s.pt("R38", "1")); s.gnd("R38", "2")
+    s.add(Part("U23", "Power_Protection:USBLC6-2SC6", "USBLC6-2SC6(SOT23-6)", 322.58, 160.02, 0,
+               "Package_TO_SOT_SMD:SOT-23-6", {"1": "USB_DP", "6": "USB_DP", "3": "USB_DM", "4": "USB_DM",
+                                                "5": "VBUS", "2": "GND"}, {"Place": "J8"}))
+    for p, n in (("1", "USB_DP"), ("6", "USB_DP"), ("3", "USB_DM"), ("4", "USB_DM"), ("5", "VBUS")):
+        s.label(n, *s.pt("U23", p))
+    s.gnd("U23", "2")
+    s.add(Part("U22", "Regulator_Linear:MCP1700x-330xxTT", "MCP1700T-3302E/TT(SOT23)", 314.96, 71.12, 0,
+               "Package_TO_SOT_SMD:SOT-23", {"3": "VBUS", "2": "3V3_USB", "1": "GND"}, {"Place": "J8"},
+               txt=(314.96, 63.5, None)))
+    s.label("VBUS", *s.pt("U22", "3")); s.label("3V3_USB", *s.pt("U22", "2")); s.gnd("U22", "1")
+    s.add(C("C52", "1uF/16V/10%", 299.72, 78.74, "VBUS", "GND", Place="U22.3"))
+    s.add(C("C53", "1uF/16V/10%", 330.2, 78.74, "3V3_USB", "GND", Place="U22.2"))
+    s.label("VBUS", *s.pt("C52", "1")); s.gnd("C52", "2")
+    s.label("3V3_USB", *s.pt("C53", "1")); s.gnd("C53", "2")
+    s.add(Part("U21", "Interface_USB:CH340C", "CH340C(SOIC16)", 350.52, 116.84, 0,
+               "Package_SO:SOIC-16_3.9x9.9mm_P1.27mm",
+               {"16": "3V3_USB", "4": "3V3_USB", "1": "GND", "5": "USB_DP", "6": "USB_DM", "2": "USB_TXD",
+                "3": "USB_RXD", "13": "USB_DTR", "14": "USB_RTS", "15": "GND",
+                **{n: None for n in ("7", "8", "9", "10", "11", "12")}}, {"Place": "J8"},
+               txt=(350.52, 96.52, None)))
+    for p, n in (("16", "3V3_USB"), ("4", "3V3_USB"), ("5", "USB_DP"), ("6", "USB_DM"), ("2", "USB_TXD"),
+                 ("3", "USB_RXD"), ("13", "USB_DTR"), ("14", "USB_RTS")):
+        s.label(n, *s.pt("U21", p))
+    s.gnd("U21", "1")
+    s.gnd("U21", "15")
+    for p in ("7", "8", "9", "10", "11", "12"):
+        s.nc("U21", p)
+    s.add(C("C54", "100nF/16V/10%", 368.3, 78.74, "3V3_USB", "GND", Place="U21.16"))
+    s.label("3V3_USB", *s.pt("C54", "1")); s.gnd("C54", "2")
+    s.add(R("R39", "4k7/1%", 381.0, 99.06, "USB_TXD", "TP_RX", rot=90, Place="U21.2",
+            Note="limits current into an unpowered side"))
+    s.add(R("R40", "4k7/1%", 381.0, 106.68, "TP_TX", "USB_RXD", rot=90, Place="U21.3"))
+    s.label("USB_TXD", *s.pt("R39", "1")); s.label("TP_RX", *s.pt("R39", "2"))
+    s.label("TP_TX", *s.pt("R40", "1")); s.label("USB_RXD", *s.pt("R40", "2"))
+    s.add(Part("Q1", "Transistor_BJT:MMBT3904", "MMBT3904(SOT23)", 396.24, 137.16, 0,
+               "Package_TO_SOT_SMD:SOT-23", {"1": "Q1_B", "2": "USB_RTS", "3": "RST_N"}, {"Place": "U21"},
+               txt=(401.32, 132.08, None)))
+    s.add(Part("Q2", "Transistor_BJT:MMBT3904", "MMBT3904(SOT23)", 396.24, 167.64, 0,
+               "Package_TO_SOT_SMD:SOT-23", {"1": "Q2_B", "2": "USB_DTR", "3": "C2D"}, {"Place": "U21"},
+               txt=(401.32, 162.56, None)))
+    s.add(R("R41", "10k/5%", 381.0, 137.16, "USB_DTR", "Q1_B", rot=90, Place="Q1.1"))
+    s.add(R("R42", "10k/5%", 381.0, 167.64, "USB_RTS", "Q2_B", rot=90, Place="Q2.1"))
+    s.label("USB_DTR", *s.pt("R41", "1")); s.w(s.pt("R41", "2"), s.pt("Q1", "1"))
+    s.label("USB_RTS", *s.pt("R42", "1")); s.w(s.pt("R42", "2"), s.pt("Q2", "1"))
+    s.label("USB_RTS", *s.pt("Q1", "2")); s.label("RST_N", *s.pt("Q1", "3"))
+    s.label("USB_DTR", *s.pt("Q2", "2")); s.label("C2D", *s.pt("Q2", "3"))
+    s.add(R("R43", "47k/1%", 284.48, 170.18, "VBUS", "USB_DET", Place="J8", Note="USB_DET: 2.96 V at 5 V VBUS"))
+    s.add(R("R44", "68k/1%", 284.48, 182.88, "USB_DET", "GND", Place="R43.2"))
+    s.label("VBUS", *s.pt("R43", "1")); s.w(s.pt("R43", "2"), s.pt("R44", "1"))
+    s.label("USB_DET", *s.pt("R44", "1")); s.gnd("R44", "2")
+    s.add(Part("JP1", "Jumper:Jumper_2_Open", "USB_PWR", 330.2, 180.34, 0,
+               "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical", {"1": "VBUS", "2": "VUSB_SW"},
+               {"MPN": "PZ254V-11-02P", "Note": "fit the jumper to run the box from USB (no bias-T needed)"},
+               txt=(330.2, 175.26, None)))
+    s.add(D("D6", "B5819W(SOD123)", 350.52, 180.34, "VUSB_SW", "VMAIN", fp="Diode_SMD:D_SOD-123",
+            txt=(350.52, 175.26, None)))
+    s.label("VBUS", *s.pt("JP1", "1"))
+    s.w(s.pt("JP1", "2"), s.pt("D6", "2"))
+    s.rail_pin("D6", "1", "VMAIN")
+    s.intent("J8 USB-C: CH340C (3V3_USB from VBUS via U22, not the board's 3V3), 4k7 in TX/RX, USB_DET -> P1.5.",
+             X0 + 2.54, 190.5)
+    s.intent("JP1 open: USB carries data only, the bias-T measurement is untouched. Fitted: VBUS -> D6 -> VMAIN.",
+             X0 + 2.54, 193.04)
 
 
 def sheet_mcu(lib) -> DSheet:
